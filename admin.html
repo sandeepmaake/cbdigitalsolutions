@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Master Control Center | CB Digital Solutions</title>
+  <title>Master Website Builder & CMS | CB Digital Solutions</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,17 +22,14 @@
     }
   </script>
   <style>
-    body {
-      background-color: #040914;
-      color: #F8FAFC;
-    }
+    body { background-color: #040914; color: #F8FAFC; }
     .glass-panel {
-      background: rgba(11, 23, 51, 0.75);
+      background: rgba(11, 23, 51, 0.78);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(56, 189, 248, 0.16);
     }
     .admin-input {
-      background: rgba(4, 9, 20, 0.85);
+      background: rgba(4, 9, 20, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.22);
       color: #F8FAFC;
       transition: all 0.2s ease;
@@ -52,15 +49,13 @@
       -webkit-appearance: none;
       appearance: none;
       border: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       cursor: pointer;
       background: transparent;
     }
-    .color-swatch-input::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
+    .color-swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
     .color-swatch-input::-webkit-color-swatch {
       border: 2px solid rgba(255, 255, 255, 0.2);
       border-radius: 10px;
@@ -83,8 +78,8 @@
           CB
         </div>
         <div>
-          <h1 class="font-display font-bold text-xl text-white leading-none">CB Digital CMS</h1>
-          <p class="text-xs text-sky-400 tracking-wider uppercase mt-1">Master Design & Team Suite</p>
+          <h1 class="font-display font-bold text-xl text-white leading-none">CB Digital Builder</h1>
+          <p class="text-xs text-sky-400 tracking-wider uppercase mt-1">Full-Stack Website & Lead CMS</p>
         </div>
       </div>
 
@@ -99,7 +94,7 @@
         </div>
         <p id="loginError" class="hidden text-xs text-rose-400 font-medium">Invalid credentials. Please check your Admin ID and Security Key.</p>
         <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition-all">
-          Unlock Control Center →
+          Launch Website Studio →
         </button>
       </form>
 
@@ -113,25 +108,25 @@
   <!-- ADMIN DASHBOARD -->
   <div id="adminDashboard" class="hidden relative z-10 min-h-screen flex flex-col">
     <!-- Top Bar -->
-    <header class="sticky top-0 z-40 border-b border-sky-400/15 bg-[#040914]/90 backdrop-blur-xl">
+    <header class="sticky top-0 z-40 border-b border-sky-400/15 bg-[#040914]/95 backdrop-blur-xl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-extrabold text-white">CB</div>
           <div>
-            <span class="font-display font-bold text-base sm:text-lg text-white block leading-none">CB Digital Master CMS</span>
-            <span id="syncStatusBadge" class="text-[11px] text-emerald-400 font-medium mt-1 inline-block">● Connected to Firebase Realtime Database</span>
+            <span class="font-display font-bold text-base sm:text-lg text-white block leading-none">CB Digital Website Studio</span>
+            <span id="syncStatusBadge" class="text-[11px] text-emerald-400 font-medium mt-1 inline-block">● Connected to Firebase Realtime Cloud</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <button id="resetThemeBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-600 hover:border-slate-400 text-xs font-semibold text-slate-300 transition-all">
-            Reset Colors
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="launchVisualEditorBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 hover:bg-amber-500/30 text-amber-300 text-xs font-bold transition-all">
+            ✦ Visual On-Page Editor ↗
           </button>
-          <a href="/" target="_blank" class="px-4 py-2 rounded-xl border border-sky-400/25 hover:border-sky-400 text-xs font-semibold text-sky-300 transition-all">
+          <a href="/" target="_blank" class="px-3.5 py-2 rounded-xl border border-sky-400/25 hover:border-sky-400 text-xs font-semibold text-sky-300 transition-all">
             Live Site ↗
           </a>
           <button id="saveAllBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/25 transition-all">
-            Publish Changes
+            Publish Everything Live
           </button>
           <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 hover:bg-rose-500/25 text-xs font-semibold transition-all">
             Lock
@@ -144,23 +139,27 @@
     <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1 grid lg:grid-cols-12 gap-8">
       <!-- Sidebar Navigation -->
       <aside class="lg:col-span-3 space-y-2">
-        <button data-tab="colors" class="tab-btn active w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-200 transition-all">
-          1. Colors & Background Studio
+        <button data-tab="enquiries" class="tab-btn active w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-200 flex items-center justify-between transition-all">
+          <span>1. Client Enquiries Inbox</span>
+          <span id="enquiryBadge" class="px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-300 text-[11px] font-bold">0</span>
+        </button>
+        <button data-tab="services" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
+          2. Home Marketing Services
+        </button>
+        <button data-tab="pages" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
+          3. Pages & New Page Builder
+        </button>
+        <button data-tab="headerfooter" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
+          4. Header, Nav & Footer Editor
+        </button>
+        <button data-tab="colors" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
+          5. Colors, Theme & Media
         </button>
         <button data-tab="team" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
-          2. Team & Leadership (About)
-        </button>
-        <button data-tab="branding" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
-          3. Header, Logo & Hero Text
-        </button>
-        <button data-tab="contact" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
-          4. WhatsApp, Contact & Footer
-        </button>
-        <button data-tab="media" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
-          5. Hero Banner Image Uploader
+          6. Team & Leadership (About)
         </button>
         <button data-tab="security" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
-          6. Admin Credentials & Firebase
+          7. Security & Firebase Setup
         </button>
       </aside>
 
@@ -173,317 +172,292 @@
           <button onclick="document.getElementById('toastAlert').classList.add('hidden')" class="text-xs underline">Dismiss</button>
         </div>
 
-        <!-- TAB 1: COLORS & BACKGROUND STUDIO -->
-        <section id="tab-colors" class="tab-panel glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
-          <div>
-            <h2 class="font-display text-xl font-bold text-white">Colors, Backgrounds & Typography Theme</h2>
-            <p class="text-xs text-slate-400 mt-1">Customize every background, card surface, button color, and text color—or pick a 1-click preset.</p>
+        <!-- TAB 1: CLIENT ENQUIRIES INBOX -->
+        <section id="tab-enquiries" class="tab-panel glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-white">Live Client Enquiries & Leads</h2>
+              <p class="text-xs text-slate-400 mt-1">All inquiries submitted through your website Contact page appear here in real time.</p>
+            </div>
+            <button type="button" id="refreshEnquiriesBtn" class="px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 hover:bg-sky-500/25 text-xs font-semibold transition-all">
+              ↻ Refresh Leads
+            </button>
           </div>
 
-          <!-- 1-Click Theme Presets -->
+          <div id="enquiriesList" class="space-y-4">
+            <p class="text-xs text-slate-400 p-5 rounded-2xl border border-sky-400/15 bg-[#040914]/60">Loading enquiries from Firebase...</p>
+          </div>
+        </section>
+
+        <!-- TAB 2: HOME DIGITAL MARKETING SERVICES MANAGER -->
+        <section id="tab-services" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">1-Click Agency Color Presets</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <button type="button" onclick="applyPreset('navy')" class="p-3 rounded-2xl bg-[#040914] border border-sky-400/40 text-left hover:scale-[1.02] transition-transform">
-                <div class="flex gap-1.5 mb-2">
-                  <span class="w-4 h-4 rounded-full bg-[#040914] border border-white/20"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#0EA5E9]"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#38BDF8]"></span>
-                </div>
-                <p class="text-xs font-bold text-white">Electric Navy</p>
-                <p class="text-[10px] text-slate-400">Default Brand Theme</p>
-              </button>
+            <h2 class="font-display text-xl font-bold text-white">Home Page Digital Marketing & Web Services</h2>
+            <p class="text-xs text-slate-400 mt-1">Add, edit, reorder, or remove the service cards displayed on your Home page (`index.html`).</p>
+          </div>
 
-              <button type="button" onclick="applyPreset('emerald')" class="p-3 rounded-2xl bg-[#03110E] border border-emerald-400/35 text-left hover:scale-[1.02] transition-transform">
-                <div class="flex gap-1.5 mb-2">
-                  <span class="w-4 h-4 rounded-full bg-[#03110E] border border-white/20"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#10B981]"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#34D399]"></span>
-                </div>
-                <p class="text-xs font-bold text-white">Obsidian Emerald</p>
-                <p class="text-[10px] text-slate-400">High-Trust Growth</p>
-              </button>
-
-              <button type="button" onclick="applyPreset('royal')" class="p-3 rounded-2xl bg-[#090617] border border-indigo-400/35 text-left hover:scale-[1.02] transition-transform">
-                <div class="flex gap-1.5 mb-2">
-                  <span class="w-4 h-4 rounded-full bg-[#090617] border border-white/20"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#6366F1]"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#A855F7]"></span>
-                </div>
-                <p class="text-xs font-bold text-white">Royal Indigo</p>
-                <p class="text-[10px] text-slate-400">SaaS & Tech Studio</p>
-              </button>
-
-              <button type="button" onclick="applyPreset('gold')" class="p-3 rounded-2xl bg-[#0B0C10] border border-amber-400/35 text-left hover:scale-[1.02] transition-transform">
-                <div class="flex gap-1.5 mb-2">
-                  <span class="w-4 h-4 rounded-full bg-[#0B0C10] border border-white/20"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#F59E0B]"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#FBBF24]"></span>
-                </div>
-                <p class="text-xs font-bold text-white">Carbon Gold</p>
-                <p class="text-[10px] text-slate-400">Luxury Executive</p>
+          <!-- Add Service Card Form -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
+            <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">Add New Service Card to Home Page</h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Badge / Tag</label>
+                <input type="text" id="srvBadge" placeholder="e.g., SEO & Maps" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Service Title *</label>
+                <input type="text" id="srvTitle" placeholder="e.g., Meta & Google Performance Ads" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Service Description *</label>
+              <textarea id="srvDesc" rows="2" placeholder="Describe how this service drives leads, calls, and revenue..." class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Button / Link Text</label>
+                <input type="text" id="srvCta" value="Get Free Audit →" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+              <button type="button" id="addServiceBtn" class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/25 transition-all">
+                + Add Service to Home
               </button>
             </div>
           </div>
 
-          <!-- Custom Color Pickers Grid -->
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between gap-3">
+          <!-- Active Home Services List -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Current Home Page Services (Use ↑ / ↓ to Reorder)</h3>
+            <div id="adminServicesList" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PAGES & NEW PAGE BUILDER -->
+        <section id="tab-pages" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
+          <div>
+            <h2 class="font-display text-xl font-bold text-white">All Pages Editor & Custom Page Creator</h2>
+            <p class="text-xs text-slate-400 mt-1">Edit headlines for existing pages OR create brand-new pages that automatically appear in your website header menu!</p>
+          </div>
+
+          <!-- Built-in Pages Hero Editor -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
+            <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">Edit Built-in Page Headlines</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <p class="text-xs font-bold text-white">Main Background</p>
-                <p id="hexBgMain" class="text-[11px] font-mono text-slate-400 mt-0.5">#040914</p>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Select Page</label>
+                <select id="pageSelector" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                  <option value="/">Home Page (index.html)</option>
+                  <option value="/about">About Page (about.html)</option>
+                  <option value="/services">Services Page (services.html)</option>
+                  <option value="/projects">Projects Page (projects.html)</option>
+                  <option value="/gallery">Gallery Page (gallery.html)</option>
+                  <option value="/contact">Contact Page (contact.html)</option>
+                </select>
               </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Page Top Pill Badge</label>
+                <input type="text" id="pgBadge" placeholder="e.g., Growth-Focused Digital Agency" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Main Page Headline (H1)</label>
+              <input type="text" id="pgHeadline" placeholder="Enter main headline for selected page" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Page Subtitle Description</label>
+              <textarea id="pgSubtitle" rows="2" placeholder="Enter subtitle paragraph for selected page" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+            </div>
+            <button type="button" id="savePageMetaBtn" class="px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 hover:bg-sky-500/30 text-xs font-semibold transition-all">
+              Save Page Headline
+            </button>
+          </div>
+
+          <!-- Create Brand New Custom Page -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-emerald-400/25 space-y-4">
+            <h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider">+ Create New Website Page (Auto-Added to Header Menu)</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Menu Link Name *</label>
+                <input type="text" id="newPgMenuName" placeholder="e.g., Packages" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">URL Slug *</label>
+                <input type="text" id="newPgSlug" placeholder="e.g., packages" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Page Headline (H1) *</label>
+              <input type="text" id="newPgTitle" placeholder="e.g., Affordable Digital Marketing & Web Packages" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Page Content / Sections (Supports multiple paragraphs) *</label>
+              <textarea id="newPgBody" rows="4" placeholder="Write your full page content, offers, bullet points, or details here..." class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+            </div>
+            <button type="button" id="createCustomPageBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-semibold shadow-lg transition-all">
+              + Create & Add Page to Header
+            </button>
+          </div>
+
+          <!-- Active Custom Pages List -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Custom Created Pages</h3>
+            <div id="customPagesList" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: HEADER, NAV & FOOTER EDITOR -->
+        <section id="tab-headerfooter" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h2 class="font-display text-xl font-bold text-white">Global Header-to-Footer Controls</h2>
+            <p class="text-xs text-slate-400 mt-1">Control brand name, logo size, CTA buttons, WhatsApp number, email & footer text across every single page.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Brand Name</label>
+              <input type="text" id="cfgBrandTitle" value="CB Digital" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Brand Sub-Tagline</label>
+              <input type="text" id="cfgBrandTagline" value="Solutions" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Logo Size (<span id="logoSizeVal">40</span>px)</label>
+              <input type="range" id="cfgLogoSize" min="28" max="72" value="40" class="w-full accent-sky-400 mt-2.5" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Header CTA Button Text</label>
+              <input type="text" id="cfgPrimaryCta" value="Book Strategy Call" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp Number (With 91)</label>
+              <input type="text" id="cfgWhatsapp" value="919000000000" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Official Email</label>
+              <input type="email" id="cfgEmail" value="contact@cbdigitalsolutions.in" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Default WhatsApp Pre-filled Message</label>
+              <input type="text" id="cfgWaMessage" value="Hi CB Digital Solutions, I would like to discuss a project." class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Footer Brand Bio</label>
+            <textarea id="cfgFooterDesc" rows="2" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm">Full-stack web development, Google Business Profile optimization, local SEO, and ROI-driven digital marketing engineered to grow your revenue.</textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Footer Copyright Text</label>
+            <input type="text" id="cfgFooterText" value="© 2026 CB Digital Solutions. All rights reserved." class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+        </section>
+
+        <!-- TAB 5: COLORS, THEME & HERO BANNER MEDIA -->
+        <section id="tab-colors" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
+          <div>
+            <h2 class="font-display text-xl font-bold text-white">Colors, Backgrounds & Hero Banner Media</h2>
+            <p class="text-xs text-slate-400 mt-1">Customize site-wide background colors, cards, buttons, text colors, and hero banner background image.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between">
+              <div><p class="text-xs font-bold text-white">Main Background</p><p id="hexBgMain" class="text-[11px] font-mono text-slate-400">#040914</p></div>
               <input type="color" id="colBgMain" value="#040914" class="color-swatch-input" />
             </div>
-
-            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-bold text-white">Card / Surface BG</p>
-                <p id="hexBgCard" class="text-[11px] font-mono text-slate-400 mt-0.5">#0B1733</p>
-              </div>
+            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between">
+              <div><p class="text-xs font-bold text-white">Card / Surface BG</p><p id="hexBgCard" class="text-[11px] font-mono text-slate-400">#0B1733</p></div>
               <input type="color" id="colBgCard" value="#0B1733" class="color-swatch-input" />
             </div>
-
-            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-bold text-white">Primary Accent / Button</p>
-                <p id="hexPrimary" class="text-[11px] font-mono text-slate-400 mt-0.5">#0EA5E9</p>
-              </div>
+            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between">
+              <div><p class="text-xs font-bold text-white">Primary Button</p><p id="hexPrimary" class="text-[11px] font-mono text-slate-400">#0EA5E9</p></div>
               <input type="color" id="colPrimary" value="#0EA5E9" class="color-swatch-input" />
             </div>
-
-            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-bold text-white">Secondary Highlight</p>
-                <p id="hexSecondary" class="text-[11px] font-mono text-slate-400 mt-0.5">#38BDF8</p>
-              </div>
+            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between">
+              <div><p class="text-xs font-bold text-white">Secondary Accent</p><p id="hexSecondary" class="text-[11px] font-mono text-slate-400">#38BDF8</p></div>
               <input type="color" id="colSecondary" value="#38BDF8" class="color-swatch-input" />
             </div>
-
-            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-bold text-white">Heading & Main Text</p>
-                <p id="hexTextMain" class="text-[11px] font-mono text-slate-400 mt-0.5">#F8FAFC</p>
-              </div>
+            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between">
+              <div><p class="text-xs font-bold text-white">Heading Text</p><p id="hexTextMain" class="text-[11px] font-mono text-slate-400">#F8FAFC</p></div>
               <input type="color" id="colTextMain" value="#F8FAFC" class="color-swatch-input" />
             </div>
-
-            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-bold text-white">Paragraph / Muted Text</p>
-                <p id="hexTextMuted" class="text-[11px] font-mono text-slate-400 mt-0.5">#CBD5E1</p>
-              </div>
+            <div class="p-4 rounded-2xl bg-[#040914]/70 border border-sky-400/15 flex items-center justify-between">
+              <div><p class="text-xs font-bold text-white">Body Muted Text</p><p id="hexTextMuted" class="text-[11px] font-mono text-slate-400">#CBD5E1</p></div>
               <input type="color" id="colTextMuted" value="#CBD5E1" class="color-swatch-input" />
             </div>
           </div>
 
-          <!-- Live Theme Preview Box -->
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Live Theme Preview Card</label>
-            <div id="livePreviewOuter" class="rounded-3xl p-6 sm:p-8 border border-white/15 transition-all" style="background-color: #040914;">
-              <div id="livePreviewCard" class="rounded-2xl p-6 border border-white/10 transition-all" style="background-color: #0B1733;">
-                <span id="livePreviewBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3" style="background-color: rgba(14,165,233,0.2); color: #38BDF8;">
-                  CB Digital Solutions
+          <div class="pt-4 border-t border-sky-400/15 space-y-4">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Hero Banner Opacity (<span id="heroOpacityVal">85</span>%)</label>
+              <input type="range" id="cfgHeroOpacity" min="15" max="100" value="85" class="w-48 accent-sky-400" />
+            </div>
+
+            <div class="border-2 border-dashed border-sky-400/30 rounded-2xl p-6 text-center">
+              <input type="file" id="imageUploader" accept="image/*" class="hidden" />
+              <label for="imageUploader" class="cursor-pointer inline-flex flex-col items-center">
+                <span class="px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-semibold hover:bg-sky-500/30">
+                  Upload Hero Banner Image (Auto-Compressed)
                 </span>
-                <h3 id="livePreviewTitle" class="font-display text-2xl font-extrabold" style="color: #F8FAFC;">
-                  Your Custom Theme Preview
-                </h3>
-                <p id="livePreviewSub" class="mt-2 text-sm leading-relaxed" style="color: #CBD5E1;">
-                  This preview shows exactly how your background colors, card surface, primary button, and text colors look together on the live website.
-                </p>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <span id="livePreviewBtn" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg" style="background-color: #0EA5E9;">
-                    Book Strategy Call →
-                  </span>
-                </div>
+              </label>
+            </div>
+
+            <div id="compressedPreviewBox" class="hidden space-y-3">
+              <div class="flex items-center justify-between text-xs text-cyan-300">
+                <span id="compressionStats">Hero Banner Ready!</span>
+                <button type="button" id="clearHeroBgBtn" class="text-rose-400 underline">Remove Banner</button>
               </div>
+              <img id="compressedPreviewImg" alt="Hero preview" class="max-h-48 rounded-2xl border border-sky-400/25 object-cover" />
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: TEAM & LEADERSHIP (ABOUT PAGE) -->
-        <section id="tab-team" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
+        <!-- TAB 6: TEAM & LEADERSHIP (ABOUT PAGE) -->
+        <section id="tab-team" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
           <div>
-            <h2 class="font-display text-xl font-bold text-white">Leadership & Team Members (About Page)</h2>
-            <p class="text-xs text-slate-400 mt-1">Add your Founder, Co-Founder, and core team members with photo, role, and responsibility description. Photos are auto-compressed!</p>
+            <h2 class="font-display text-xl font-bold text-white">Team & Leadership (About Page)</h2>
+            <p class="text-xs text-slate-400 mt-1">Add Founder & team members with photo, role, and responsibilities.</p>
           </div>
 
-          <!-- Add / Edit Team Member Form -->
-          <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
-            <h3 class="text-sm font-bold text-sky-300 uppercase tracking-wider">Add New Team Member</h3>
+          <div class="p-5 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Full Name *</label>
-                <input type="text" id="tmName" placeholder="e.g., Venkata Sandeep" class="admin-input w-full px-4 py-2.5 rounded-xl text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Role / Designation *</label>
-                <input type="text" id="tmRole" placeholder="e.g., Founder & CEO" class="admin-input w-full px-4 py-2.5 rounded-xl text-sm" />
-              </div>
+              <input type="text" id="tmName" placeholder="Full Name (e.g., Venkata Sandeep)" class="admin-input w-full px-4 py-2.5 rounded-xl text-sm" />
+              <input type="text" id="tmRole" placeholder="Role (e.g., Founder & CEO)" class="admin-input w-full px-4 py-2.5 rounded-xl text-sm" />
             </div>
-
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Responsibilities & Short Bio *</label>
-              <textarea id="tmBio" rows="2" placeholder="e.g., Leads client growth strategy, full-stack web architecture, Google Business Profile dominance, and ROI-driven marketing." class="admin-input w-full px-4 py-2.5 rounded-xl text-sm"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <textarea id="tmBio" rows="2" placeholder="Responsibilities & short bio..." class="admin-input w-full px-4 py-2.5 rounded-xl text-sm"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <input type="file" id="tmPhotoInput" accept="image/*" class="hidden" />
-                <label for="tmPhotoInput" class="cursor-pointer px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 hover:bg-sky-500/25 text-xs font-semibold transition-all">
-                  Upload Member Photo
-                </label>
-                <span id="tmPhotoStatus" class="text-xs text-slate-400">No photo selected (Auto-initials used if empty)</span>
+                <label for="tmPhotoInput" class="cursor-pointer px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-semibold">Upload Photo</label>
+                <span id="tmPhotoStatus" class="text-xs text-slate-400">Optional (Auto-initials if empty)</span>
               </div>
-
-              <button type="button" id="addTeamMemberBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/25 transition-all">
-                + Add to Team List
-              </button>
+              <button type="button" id="addTeamMemberBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-semibold">+ Add Member</button>
             </div>
           </div>
 
-          <!-- Current Team Members List -->
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Active Team Members (Click "Publish Changes" at top to go live)</h3>
-            </div>
-            <div id="adminTeamList" class="grid sm:grid-cols-2 gap-4"></div>
-          </div>
+          <div id="adminTeamList" class="grid sm:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- TAB 3: HEADER, LOGO & HERO TEXT -->
-        <section id="tab-branding" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
-          <div>
-            <h2 class="font-display text-xl font-bold text-white">Header, Logo & Hero Controls</h2>
-            <p class="text-xs text-slate-400 mt-1">Adjust brand title, tagline, logo dimensions, hero banner headlines, and background opacity.</p>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Brand Main Name</label>
-              <input type="text" id="cfgBrandTitle" value="CB Digital" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Brand Tagline (Under Name)</label>
-              <input type="text" id="cfgBrandTagline" value="Solutions" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Logo Size (<span id="logoSizeVal">40</span>px)</label>
-              <input type="range" id="cfgLogoSize" min="28" max="72" value="40" class="w-full accent-sky-400 mt-2" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Hero Banner Opacity (<span id="heroOpacityVal">85</span>%)</label>
-              <input type="range" id="cfgHeroOpacity" min="15" max="100" value="85" class="w-full accent-sky-400 mt-2" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Hero Main Headline (H1)</label>
-            <input type="text" id="cfgHeroTitle" value="Engineering Predictable Digital Growth for Modern Businesses" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Hero Subheadline Description</label>
-            <textarea id="cfgHeroSubtitle" rows="3" class="admin-input w-full px-4 py-3 rounded-xl text-sm">Full-stack web development, Google Business Profile optimization, local SEO, and ROI-driven digital marketing engineered to convert visitors into daily customers.</textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Header Primary Button Text</label>
-            <input type="text" id="cfgPrimaryCta" value="Book Strategy Call" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-          </div>
-        </section>
-
-        <!-- TAB 4: WHATSAPP, CONTACT & FOOTER -->
-        <section id="tab-contact" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
-          <div>
-            <h2 class="font-display text-xl font-bold text-white">WhatsApp, Contact & Footer Settings</h2>
-            <p class="text-xs text-slate-400 mt-1">Update your floating WhatsApp number, email, location text, and footer attribution.</p>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">WhatsApp Number (With Country Code)</label>
-              <input type="text" id="cfgWhatsapp" value="919000000000" placeholder="919876543210" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Official Email</label>
-              <input type="email" id="cfgEmail" value="contact@cbdigitalsolutions.in" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Default WhatsApp Inquiry Message</label>
-            <input type="text" id="cfgWaMessage" value="Hi CB Digital Solutions, I would like to discuss a project." class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Footer Description</label>
-            <textarea id="cfgFooterDesc" rows="2" class="admin-input w-full px-4 py-3 rounded-xl text-sm">Full-stack web development, Google Business Profile optimization, local SEO, and ROI-driven digital marketing engineered to grow your revenue.</textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Footer Copyright Line</label>
-            <input type="text" id="cfgFooterText" value="© 2026 CB Digital Solutions. All rights reserved." class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-          </div>
-        </section>
-
-        <!-- TAB 5: HERO BANNER IMAGE UPLOADER -->
-        <section id="tab-media" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
-          <div>
-            <h2 class="font-display text-xl font-bold text-white">Auto-Compress Hero Banner Uploader</h2>
-            <p class="text-xs text-slate-400 mt-1">Upload a custom hero banner image—automatically compressed to lightweight WebP for zero-lag page loads.</p>
-          </div>
-
-          <div class="border-2 border-dashed border-sky-400/30 rounded-2xl p-8 text-center">
-            <input type="file" id="imageUploader" accept="image/*" class="hidden" />
-            <label for="imageUploader" class="cursor-pointer inline-flex flex-col items-center">
-              <span class="px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-semibold hover:bg-sky-500/30 transition-all">
-                Select Hero Banner Image
-              </span>
-              <span class="text-xs text-slate-400 mt-2">PNG, JPG, WebP supported • Auto-compressed to &lt; 180KB</span>
-            </label>
-          </div>
-
-          <div id="compressedPreviewBox" class="hidden space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-cyan-300">
-              <span id="compressionStats">Compressed successfully!</span>
-              <button type="button" id="clearHeroBgBtn" class="text-rose-400 underline">Remove Banner Image</button>
-            </div>
-            <img id="compressedPreviewImg" alt="Compressed preview" class="max-h-56 rounded-2xl border border-sky-400/25 object-cover" />
-          </div>
-        </section>
-
-        <!-- TAB 6: ADMIN CREDENTIALS & FIREBASE -->
+        <!-- TAB 7: SECURITY & FIREBASE -->
         <section id="tab-security" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
           <div>
-            <h2 class="font-display text-xl font-bold text-white">Admin Credentials & Firebase Connection</h2>
-            <p class="text-xs text-slate-400 mt-1">Manage your login credentials and verify your live Firebase Realtime Database endpoint.</p>
+            <h2 class="font-display text-xl font-bold text-white">Admin Credentials & Firebase Endpoint</h2>
           </div>
-
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Firebase Realtime Database URL</label>
             <input type="url" id="cfgFirebaseUrl" value="https://cb-digital-solutions-517b6-default-rtdb.asia-southeast1.firebasedatabase.app" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
           </div>
-
-          <div class="pt-4 border-t border-sky-400/15">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-4">Change Admin Login Credentials</h3>
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">New Admin Username</label>
-                <input type="text" id="newAdminUser" value="admin" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">New Security Key</label>
-                <input type="password" id="newAdminPass" placeholder="Enter new password" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
-              </div>
-            </div>
-            <button type="button" id="updateCredsBtn" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 hover:bg-sky-500/30 text-xs font-semibold transition-all">
-              Save New Credentials
-            </button>
+          <div class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-sky-400/15">
+            <input type="text" id="newAdminUser" value="admin" placeholder="New Username" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
+            <input type="password" id="newAdminPass" placeholder="New Password (min 6 chars)" class="admin-input w-full px-4 py-3 rounded-xl text-sm" />
           </div>
+          <button type="button" id="updateCredsBtn" class="px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-semibold">Update Login Credentials</button>
         </section>
 
       </div>
@@ -499,38 +473,44 @@
     const defaultCreds = { user: "admin", pass: "cbdigital2026" };
     const getCreds = () => JSON.parse(localStorage.getItem(AUTH_KEY)) || defaultCreds;
 
-    const loginGate = document.getElementById("loginGate");
-    const adminDashboard = document.getElementById("adminDashboard");
-    const loginForm = document.getElementById("loginForm");
-    const loginError = document.getElementById("loginError");
+    let siteData = {
+      homeServices: [
+        { badge: "Web Engineering", title: "Custom Websites & Stealth CMS", desc: "Ultra-fast responsive websites for hotels, studios, clinics, and brands with hidden real-time admin control and direct WhatsApp booking funnels.", cta: "Explore Web Design →" },
+        { badge: "Local Search", title: "Google Business Profile & Local SEO", desc: "Dominate local Google Maps search results with strategic keyword optimization, review growth management, and geo-targeted authority signals.", cta: "Rank #1 Locally →" },
+        { badge: "Paid Growth", title: "Meta & Google Performance Ads", desc: "Click-to-WhatsApp Meta & Google ad campaigns engineered for daily qualified leads, high ROAS, and predictable customer acquisition.", cta: "Launch Ad Campaign →" }
+      ],
+      pageMeta: {},
+      customPages: [],
+      teamMembers: [],
+      visualEdits: {},
+      sectionOrder: {}
+    };
 
-    let teamMembers = [];
     let pendingTeamPhoto = "";
     let heroBannerBgData = "";
+
+    const loginGate = document.getElementById("loginGate");
+    const adminDashboard = document.getElementById("adminDashboard");
 
     function unlockDashboard() {
       loginGate.classList.add("hidden");
       adminDashboard.classList.remove("hidden");
-      loadSavedConfig();
-      updateLivePreview();
+      loadAllData();
+      loadEnquiries();
     }
 
-    if (sessionStorage.getItem(SESSION_KEY) === "true") {
-      unlockDashboard();
-    }
+    if (sessionStorage.getItem(SESSION_KEY) === "true") unlockDashboard();
 
-    loginForm.addEventListener("submit", (e) => {
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const u = document.getElementById("loginUser").value.trim();
       const p = document.getElementById("loginPass").value;
       const creds = getCreds();
-
       if (u === creds.user && p === creds.pass) {
         sessionStorage.setItem(SESSION_KEY, "true");
-        loginError.classList.add("hidden");
         unlockDashboard();
       } else {
-        loginError.classList.remove("hidden");
+        document.getElementById("loginError").classList.remove("hidden");
       }
     });
 
@@ -539,97 +519,201 @@
       location.reload();
     });
 
-    // Tab Navigation
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
+    // Launch Visual On-Page Editor
+    document.getElementById("launchVisualEditorBtn").addEventListener("click", () => {
+      localStorage.setItem("cb_visual_editor_mode", "true");
+      window.open("/?visualEdit=1", "_blank");
+    });
 
-    tabBtns.forEach(btn => {
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        tabBtns.forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.getAttribute("data-tab");
-        tabPanels.forEach(panel => {
-          panel.id === `tab-${target}` ? panel.classList.remove("hidden") : panel.classList.add("hidden");
-        });
+        document.querySelectorAll(".tab-panel").forEach(p => p.id === `tab-${target}` ? p.classList.remove("hidden") : p.classList.add("hidden"));
       });
     });
 
-    // Color Pickers & Live Preview Sync
-    const colorInputs = [
-      { input: "colBgMain", hex: "hexBgMain" },
-      { input: "colBgCard", hex: "hexBgCard" },
-      { input: "colPrimary", hex: "hexPrimary" },
-      { input: "colSecondary", hex: "hexSecondary" },
-      { input: "colTextMain", hex: "hexTextMain" },
-      { input: "colTextMuted", hex: "hexTextMuted" }
-    ];
-
-    function updateLivePreview() {
-      const bgMain = document.getElementById("colBgMain").value;
-      const bgCard = document.getElementById("colBgCard").value;
-      const primary = document.getElementById("colPrimary").value;
-      const secondary = document.getElementById("colSecondary").value;
-      const textMain = document.getElementById("colTextMain").value;
-      const textMuted = document.getElementById("colTextMuted").value;
-
-      document.getElementById("livePreviewOuter").style.backgroundColor = bgMain;
-      document.getElementById("livePreviewCard").style.backgroundColor = bgCard;
-      document.getElementById("livePreviewBadge").style.color = secondary;
-      document.getElementById("livePreviewTitle").style.color = textMain;
-      document.getElementById("livePreviewSub").style.color = textMuted;
-      document.getElementById("livePreviewBtn").style.backgroundColor = primary;
-
-      const heroTitle = document.getElementById("cfgHeroTitle").value.trim();
-      const ctaText = document.getElementById("cfgPrimaryCta").value.trim();
-      if (heroTitle) document.getElementById("livePreviewTitle").textContent = heroTitle;
-      if (ctaText) document.getElementById("livePreviewBtn").textContent = ctaText + " →";
+    function showToast(msg) {
+      const toast = document.getElementById("toastAlert");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4500);
     }
 
-    colorInputs.forEach(({ input, hex }) => {
-      const el = document.getElementById(input);
-      el.addEventListener("input", () => {
-        document.getElementById(hex).textContent = el.value.toUpperCase();
-        updateLivePreview();
-      });
+    // 1. CLIENT ENQUIRIES INBOX
+    async function loadEnquiries() {
+      const list = document.getElementById("enquiriesList");
+      const fbUrl = document.getElementById("cfgFirebaseUrl").value.trim().replace(/\/$/, "") || DEFAULT_FIREBASE_URL;
+      try {
+        const res = await fetch(`${fbUrl}/enquiries.json?t=${Date.now()}`);
+        const data = res.ok ? await res.json() : null;
+        if (!data) {
+          list.innerHTML = `<p class="text-xs text-slate-400 p-5 rounded-2xl border border-sky-400/15 bg-[#040914]/60">No enquiries received yet. Once a visitor submits the Contact form on your site, their lead details will appear here automatically.</p>`;
+          document.getElementById("enquiryBadge").textContent = "0";
+          return;
+        }
+        const entries = Object.entries(data).reverse();
+        document.getElementById("enquiryBadge").textContent = entries.length;
+        list.innerHTML = entries.map(([id, item]) => {
+          const cleanPhone = (item.phone || "").replace(/[^0-9]/g, "");
+          const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+          const waReply = `https://wa.me/${waPhone}?text=${encodeURIComponent(`Hi ${item.name}, thank you for contacting CB Digital Solutions regarding ${item.service || "your project"}.`)}`;
+          return `
+            <div class="p-5 rounded-2xl bg-[#040914]/80 border border-sky-400/20 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-display font-bold text-base text-white">${item.name || "Visitor"}</span>
+                  <span class="ml-2 px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[11px] font-semibold">${item.service || "General Inquiry"}</span>
+                </div>
+                <span class="text-[11px] text-slate-400">${item.createdAt ? new Date(item.createdAt).toLocaleString() : "Recent"}</span>
+              </div>
+              <div class="text-xs text-slate-300 flex flex-wrap gap-4">
+                <span>📞 <strong>${item.phone || "N/A"}</strong></span>
+                <span>✉️ ${item.email || "N/A"}</span>
+                ${item.budget ? `<span>💰 Budget: ${item.budget}</span>` : ""}
+              </div>
+              <p class="text-xs text-slate-300 bg-white/5 p-3 rounded-xl leading-relaxed">${item.message || ""}</p>
+              <div class="flex items-center justify-between pt-1">
+                ${waPhone ? `<a href="${waReply}" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30 text-xs font-semibold">Reply on WhatsApp ↗</a>` : `<span></span>`}
+                <button type="button" onclick="deleteEnquiry('${id}')" class="text-xs text-rose-400 hover:text-rose-300">Delete Lead</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        list.innerHTML = `<p class="text-xs text-rose-400 p-4">Could not load enquiries. Verify Firebase Rules allow read/write on /enquiries.</p>`;
+      }
+    }
+
+    window.deleteEnquiry = async function(id) {
+      const fbUrl = document.getElementById("cfgFirebaseUrl").value.trim().replace(/\/$/, "") || DEFAULT_FIREBASE_URL;
+      await fetch(`${fbUrl}/enquiries/${id}.json`, { method: "DELETE" });
+      showToast("Lead deleted.");
+      loadEnquiries();
+    };
+    document.getElementById("refreshEnquiriesBtn").addEventListener("click", loadEnquiries);
+
+    // 2. HOME SERVICES MANAGER
+    function renderServicesList() {
+      const container = document.getElementById("adminServicesList");
+      container.innerHTML = siteData.homeServices.map((s, idx) => `
+        <div class="p-4 rounded-2xl bg-[#040914]/75 border border-sky-400/20 flex items-start justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">${s.badge || "Service"}</span>
+            <h4 class="font-display font-bold text-base text-white">${s.title}</h4>
+            <p class="text-xs text-slate-400 mt-1">${s.desc}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="moveService(${idx}, -1)" class="px-2 py-1 rounded bg-white/10 text-xs hover:bg-white/20">↑</button>
+            <button type="button" onclick="moveService(${idx}, 1)" class="px-2 py-1 rounded bg-white/10 text-xs hover:bg-white/20">↓</button>
+            <button type="button" onclick="removeService(${idx})" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.moveService = function(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= siteData.homeServices.length) return;
+      const temp = siteData.homeServices[idx];
+      siteData.homeServices[idx] = siteData.homeServices[target];
+      siteData.homeServices[target] = temp;
+      renderServicesList();
+    };
+
+    window.removeService = function(idx) {
+      siteData.homeServices.splice(idx, 1);
+      renderServicesList();
+    };
+
+    document.getElementById("addServiceBtn").addEventListener("click", () => {
+      const badge = document.getElementById("srvBadge").value.trim() || "Digital Growth";
+      const title = document.getElementById("srvTitle").value.trim();
+      const desc = document.getElementById("srvDesc").value.trim();
+      const cta = document.getElementById("srvCta").value.trim() || "Learn More →";
+      if (!title || !desc) return showToast("Enter Service Title and Description.");
+      siteData.homeServices.push({ badge, title, desc, cta });
+      document.getElementById("srvBadge").value = "";
+      document.getElementById("srvTitle").value = "";
+      document.getElementById("srvDesc").value = "";
+      renderServicesList();
+      showToast("Service added! Click 'Publish Everything Live' at top right.");
     });
 
-    document.getElementById("cfgHeroTitle").addEventListener("input", updateLivePreview);
-    document.getElementById("cfgPrimaryCta").addEventListener("input", updateLivePreview);
+    // 3. BUILT-IN PAGES & CUSTOM PAGE CREATOR
+    const pageSelector = document.getElementById("pageSelector");
+    function loadSelectedPageMeta() {
+      const p = pageSelector.value;
+      const meta = siteData.pageMeta[p] || {};
+      document.getElementById("pgBadge").value = meta.badge || "";
+      document.getElementById("pgHeadline").value = meta.headline || "";
+      document.getElementById("pgSubtitle").value = meta.subtitle || "";
+    }
+    pageSelector.addEventListener("change", loadSelectedPageMeta);
 
-    // 1-Click Theme Presets
-    const presets = {
-      navy: { bgMain: "#040914", bgCard: "#0B1733", primary: "#0EA5E9", secondary: "#38BDF8", textMain: "#F8FAFC", textMuted: "#CBD5E1" },
-      emerald: { bgMain: "#03110E", bgCard: "#08221C", primary: "#10B981", secondary: "#34D399", textMain: "#F8FAFC", textMuted: "#A7F3D0" },
-      royal: { bgMain: "#090617", bgCard: "#151030", primary: "#6366F1", secondary: "#A855F7", textMain: "#F8FAFC", textMuted: "#CBD5E1" },
-      gold: { bgMain: "#0B0C10", bgCard: "#171921", primary: "#D97706", secondary: "#FBBF24", textMain: "#F8FAFC", textMuted: "#D1D5DB" }
+    document.getElementById("savePageMetaBtn").addEventListener("click", () => {
+      const p = pageSelector.value;
+      siteData.pageMeta[p] = {
+        badge: document.getElementById("pgBadge").value.trim(),
+        headline: document.getElementById("pgHeadline").value.trim(),
+        subtitle: document.getElementById("pgSubtitle").value.trim()
+      };
+      showToast(`Saved headlines for ${p}! Click 'Publish Everything Live' to apply.`);
+    });
+
+    function renderCustomPagesList() {
+      const container = document.getElementById("customPagesList");
+      if (!siteData.customPages.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400">No custom pages created yet.</p>`;
+        return;
+      }
+      container.innerHTML = siteData.customPages.map((cp, idx) => `
+        <div class="p-4 rounded-2xl bg-[#040914]/75 border border-emerald-400/20 flex items-center justify-between gap-4">
+          <div>
+            <span class="font-display font-bold text-sm text-white">${cp.menuName}</span>
+            <span class="ml-2 text-xs text-emerald-400 font-mono">/page?p=${cp.slug}</span>
+            <p class="text-xs text-slate-400 mt-0.5">${cp.title}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="/page?p=${cp.slug}" target="_blank" class="text-xs text-sky-400 underline">View ↗</a>
+            <button type="button" onclick="removeCustomPage(${idx})" class="text-xs text-rose-400 font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeCustomPage = function(idx) {
+      siteData.customPages.splice(idx, 1);
+      renderCustomPagesList();
     };
 
-    window.applyPreset = function(name) {
-      const p = presets[name];
-      if (!p) return;
-      document.getElementById("colBgMain").value = p.bgMain;
-      document.getElementById("hexBgMain").textContent = p.bgMain;
-      document.getElementById("colBgCard").value = p.bgCard;
-      document.getElementById("hexBgCard").textContent = p.bgCard;
-      document.getElementById("colPrimary").value = p.primary;
-      document.getElementById("hexPrimary").textContent = p.primary;
-      document.getElementById("colSecondary").value = p.secondary;
-      document.getElementById("hexSecondary").textContent = p.secondary;
-      document.getElementById("colTextMain").value = p.textMain;
-      document.getElementById("hexTextMain").textContent = p.textMain;
-      document.getElementById("colTextMuted").value = p.textMuted;
-      document.getElementById("hexTextMuted").textContent = p.textMuted;
-      updateLivePreview();
-      showToast(`Applied "${name.toUpperCase()}" theme! Click Publish Changes to save.`);
-    };
+    document.getElementById("createCustomPageBtn").addEventListener("click", () => {
+      const menuName = document.getElementById("newPgMenuName").value.trim();
+      const slug = document.getElementById("newPgSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
+      const title = document.getElementById("newPgTitle").value.trim();
+      const body = document.getElementById("newPgBody").value.trim();
+      if (!menuName || !slug || !title || !body) return showToast("Fill all fields to create a custom page.");
+      siteData.customPages.push({ menuName, slug, title, body });
+      document.getElementById("newPgMenuName").value = "";
+      document.getElementById("newPgSlug").value = "";
+      document.getElementById("newPgTitle").value = "";
+      document.getElementById("newPgBody").value = "";
+      renderCustomPagesList();
+      showToast(`Custom page "${menuName}" created! Click 'Publish Everything Live'.`);
+    });
 
-    // Sliders
-    const logoRange = document.getElementById("cfgLogoSize");
-    const opacityRange = document.getElementById("cfgHeroOpacity");
-    logoRange.addEventListener("input", () => document.getElementById("logoSizeVal").textContent = logoRange.value);
-    opacityRange.addEventListener("input", () => document.getElementById("heroOpacityVal").textContent = opacityRange.value);
+    // Color & Sliders
+    ["colBgMain", "colBgCard", "colPrimary", "colSecondary", "colTextMain", "colTextMuted"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        document.getElementById(id.replace("col", "hex")).textContent = e.target.value.toUpperCase();
+      });
+    });
+    document.getElementById("cfgLogoSize").addEventListener("input", e => document.getElementById("logoSizeVal").textContent = e.target.value);
+    document.getElementById("cfgHeroOpacity").addEventListener("input", e => document.getElementById("heroOpacityVal").textContent = e.target.value);
 
-    // Team Member Photo Compression
+    // Team Photo & List
     document.getElementById("tmPhotoInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -638,78 +722,75 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const size = 360;
-          const scale = Math.min(size / img.width, size / img.height, 1);
+          const scale = Math.min(360 / img.width, 360 / img.height, 1);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           pendingTeamPhoto = canvas.toDataURL("image/webp", 0.8);
-          document.getElementById("tmPhotoStatus").textContent = "✓ Photo compressed & ready!";
-          document.getElementById("tmPhotoStatus").classList.add("text-emerald-400");
+          document.getElementById("tmPhotoStatus").textContent = "✓ Photo ready!";
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    function renderAdminTeamList() {
+    function renderTeamList() {
       const container = document.getElementById("adminTeamList");
-      if (!teamMembers.length) {
-        container.innerHTML = `<p class="text-xs text-slate-400 col-span-2 p-4 rounded-2xl border border-sky-400/15 bg-[#040914]/50">No team members added yet. Use the form above to add your Founder & team members.</p>`;
-        return;
-      }
-      container.innerHTML = teamMembers.map((m, idx) => {
-        const initials = m.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
-        const avatar = m.photo
-          ? `<img src="${m.photo}" alt="${m.name}" class="w-12 h-12 rounded-xl object-cover border border-sky-400/30 shrink-0" />`
-          : `<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-bold text-white shrink-0">${initials}</div>`;
-        return `
-          <div class="p-4 rounded-2xl bg-[#040914]/75 border border-sky-400/20 flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3">
-              ${avatar}
-              <div>
-                <h4 class="font-display font-bold text-sm text-white">${m.name}</h4>
-                <span class="text-[11px] font-semibold text-sky-400 block">${m.role}</span>
-                <p class="text-xs text-slate-400 mt-1 line-clamp-2">${m.bio}</p>
-              </div>
-            </div>
-            <button type="button" onclick="removeTeamMember(${idx})" class="text-xs text-rose-400 hover:text-rose-300 font-semibold shrink-0">Remove</button>
+      container.innerHTML = siteData.teamMembers.map((m, idx) => `
+        <div class="p-4 rounded-2xl bg-[#040914]/75 border border-sky-400/20 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="font-display font-bold text-sm text-white">${m.name}</h4>
+            <span class="text-xs text-sky-400 font-semibold">${m.role}</span>
+            <p class="text-xs text-slate-400 mt-1">${m.bio}</p>
           </div>
-        `;
-      }).join("");
+          <button type="button" onclick="removeTeam(${idx})" class="text-xs text-rose-400 font-semibold">Remove</button>
+        </div>
+      `).join("");
     }
-
-    window.removeTeamMember = function(index) {
-      teamMembers.splice(index, 1);
-      renderAdminTeamList();
-      showToast("Team member removed. Click 'Publish Changes' to update live site.");
-    };
+    window.removeTeam = function(idx) { siteData.teamMembers.splice(idx, 1); renderTeamList(); };
 
     document.getElementById("addTeamMemberBtn").addEventListener("click", () => {
       const name = document.getElementById("tmName").value.trim();
       const role = document.getElementById("tmRole").value.trim();
       const bio = document.getElementById("tmBio").value.trim();
-
-      if (!name || !role || !bio) {
-        showToast("Please enter Name, Role, and Responsibilities.");
-        return;
-      }
-
-      teamMembers.push({ name, role, bio, photo: pendingTeamPhoto });
+      if (!name || !role || !bio) return showToast("Enter Name, Role & Bio.");
+      siteData.teamMembers.push({ name, role, bio, photo: pendingTeamPhoto });
       document.getElementById("tmName").value = "";
       document.getElementById("tmRole").value = "";
       document.getElementById("tmBio").value = "";
-      document.getElementById("tmPhotoInput").value = "";
       pendingTeamPhoto = "";
-      document.getElementById("tmPhotoStatus").textContent = "No photo selected (Auto-initials used if empty)";
-      document.getElementById("tmPhotoStatus").classList.remove("text-emerald-400");
-
-      renderAdminTeamList();
-      showToast("Team member added! Click 'Publish Changes' at the top right to save live.");
+      renderTeamList();
+      showToast("Team member added! Click 'Publish Everything Live'.");
     });
 
-    async function loadSavedConfig() {
+    // Hero Banner Uploader
+    document.getElementById("imageUploader").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1280 / img.width, 1);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          heroBannerBgData = canvas.toDataURL("image/webp", 0.78);
+          document.getElementById("compressedPreviewImg").src = heroBannerBgData;
+          document.getElementById("compressedPreviewBox").classList.remove("hidden");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("clearHeroBgBtn").addEventListener("click", () => {
+      heroBannerBgData = "";
+      document.getElementById("compressedPreviewBox").classList.add("hidden");
+    });
+
+    // Load & Publish All Data
+    async function loadAllData() {
       let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       try {
         const res = await fetch(`${DEFAULT_FIREBASE_URL}/siteConfig.json?t=${Date.now()}`);
@@ -731,12 +812,9 @@
 
       if (saved.brandTitle) document.getElementById("cfgBrandTitle").value = saved.brandTitle;
       if (saved.brandTagline) document.getElementById("cfgBrandTagline").value = saved.brandTagline;
-      if (saved.logoSize) { logoRange.value = saved.logoSize; document.getElementById("logoSizeVal").textContent = saved.logoSize; }
-      if (saved.heroOpacity) { opacityRange.value = saved.heroOpacity; document.getElementById("heroOpacityVal").textContent = saved.heroOpacity; }
-      if (saved.heroTitle) document.getElementById("cfgHeroTitle").value = saved.heroTitle;
-      if (saved.heroSubtitle) document.getElementById("cfgHeroSubtitle").value = saved.heroSubtitle;
+      if (saved.logoSize) { document.getElementById("cfgLogoSize").value = saved.logoSize; document.getElementById("logoSizeVal").textContent = saved.logoSize; }
+      if (saved.heroOpacity) { document.getElementById("cfgHeroOpacity").value = saved.heroOpacity; document.getElementById("heroOpacityVal").textContent = saved.heroOpacity; }
       if (saved.primaryCta) document.getElementById("cfgPrimaryCta").value = saved.primaryCta;
-
       if (saved.whatsapp) document.getElementById("cfgWhatsapp").value = saved.whatsapp;
       if (saved.email) document.getElementById("cfgEmail").value = saved.email;
       if (saved.waMessage) document.getElementById("cfgWaMessage").value = saved.waMessage;
@@ -747,27 +825,23 @@
         document.getElementById("compressedPreviewImg").src = heroBannerBgData;
         document.getElementById("compressedPreviewBox").classList.remove("hidden");
       }
-      if (saved.firebaseUrl) document.getElementById("cfgFirebaseUrl").value = saved.firebaseUrl;
 
-      teamMembers = Array.isArray(saved.teamMembers) ? saved.teamMembers : [];
-      renderAdminTeamList();
-      updateLivePreview();
+      if (Array.isArray(saved.homeServices) && saved.homeServices.length) siteData.homeServices = saved.homeServices;
+      if (saved.pageMeta) siteData.pageMeta = saved.pageMeta;
+      if (Array.isArray(saved.customPages)) siteData.customPages = saved.customPages;
+      if (Array.isArray(saved.teamMembers)) siteData.teamMembers = saved.teamMembers;
+      if (saved.visualEdits) siteData.visualEdits = saved.visualEdits;
+      if (saved.sectionOrder) siteData.sectionOrder = saved.sectionOrder;
+
+      renderServicesList();
+      loadSelectedPageMeta();
+      renderCustomPagesList();
+      renderTeamList();
     }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toastAlert");
-      document.getElementById("toastText").textContent = msg;
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 4500);
-    }
-
-    document.getElementById("resetThemeBtn").addEventListener("click", () => {
-      applyPreset("navy");
-      showToast("Colors reset to Electric Navy! Click Publish Changes to save.");
-    });
 
     document.getElementById("saveAllBtn").addEventListener("click", async () => {
       const fbUrl = document.getElementById("cfgFirebaseUrl").value.trim().replace(/\/$/, "") || DEFAULT_FIREBASE_URL;
+      const latestLocal = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       const payload = {
         bgMain: document.getElementById("colBgMain").value,
         bgCard: document.getElementById("colBgCard").value,
@@ -775,28 +849,28 @@
         secondary: document.getElementById("colSecondary").value,
         textMain: document.getElementById("colTextMain").value,
         textMuted: document.getElementById("colTextMuted").value,
-
         brandTitle: document.getElementById("cfgBrandTitle").value.trim(),
         brandTagline: document.getElementById("cfgBrandTagline").value.trim(),
-        logoSize: logoRange.value,
-        heroOpacity: opacityRange.value,
-        heroTitle: document.getElementById("cfgHeroTitle").value.trim(),
-        heroSubtitle: document.getElementById("cfgHeroSubtitle").value.trim(),
+        logoSize: document.getElementById("cfgLogoSize").value,
+        heroOpacity: document.getElementById("cfgHeroOpacity").value,
         primaryCta: document.getElementById("cfgPrimaryCta").value.trim(),
-
         whatsapp: document.getElementById("cfgWhatsapp").value.trim(),
         email: document.getElementById("cfgEmail").value.trim(),
         waMessage: document.getElementById("cfgWaMessage").value.trim(),
         footerDesc: document.getElementById("cfgFooterDesc").value.trim(),
         footerText: document.getElementById("cfgFooterText").value.trim(),
         heroBannerBg: heroBannerBgData,
-        teamMembers: teamMembers,
+        homeServices: siteData.homeServices,
+        pageMeta: siteData.pageMeta,
+        customPages: siteData.customPages,
+        teamMembers: siteData.teamMembers,
+        visualEdits: latestLocal.visualEdits || siteData.visualEdits || {},
+        sectionOrder: latestLocal.sectionOrder || siteData.sectionOrder || {},
         firebaseUrl: fbUrl,
         updatedAt: new Date().toISOString()
       };
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-
       try {
         const res = await fetch(`${fbUrl}/siteConfig.json`, {
           method: "PUT",
@@ -804,64 +878,20 @@
           body: JSON.stringify(payload)
         });
         if (res.ok) {
-          document.getElementById("syncStatusBadge").textContent = "● Live Cloud Synced with Firebase";
-          showToast("Published all colors, team members & content live!");
+          showToast("All pages, services, custom pages, colors & settings published live!");
           return;
         }
-      } catch (err) {
-        console.error(err);
-      }
-
+      } catch (e) {}
       showToast("Saved locally! Check Firebase Rules if cloud sync failed.");
     });
 
-    // Update Credentials
     document.getElementById("updateCredsBtn").addEventListener("click", () => {
-      const newUser = document.getElementById("newAdminUser").value.trim();
-      const newPass = document.getElementById("newAdminPass").value;
-      if (!newUser || newPass.length < 6) {
-        showToast("Enter a valid username and password (min 6 characters).");
-        return;
-      }
-      localStorage.setItem(AUTH_KEY, JSON.stringify({ user: newUser, pass: newPass }));
+      const u = document.getElementById("newAdminUser").value.trim();
+      const p = document.getElementById("newAdminPass").value;
+      if (!u || p.length < 6) return showToast("Enter username & password (min 6 chars).");
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, pass: p }));
       document.getElementById("newAdminPass").value = "";
-      showToast("Admin credentials updated successfully!");
-    });
-
-    // Hero Banner Image Uploader
-    document.getElementById("imageUploader").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxWidth = 1280;
-          const scale = Math.min(1, maxWidth / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          heroBannerBgData = canvas.toDataURL("image/webp", 0.78);
-          const approxKb = Math.round((heroBannerBgData.length * 3) / 4 / 1024);
-
-          document.getElementById("compressedPreviewImg").src = heroBannerBgData;
-          document.getElementById("compressionStats").textContent = `Hero Banner Optimized (${approxKb} KB) — Click Publish Changes!`;
-          document.getElementById("compressedPreviewBox").classList.remove("hidden");
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("clearHeroBgBtn").addEventListener("click", () => {
-      heroBannerBgData = "";
-      document.getElementById("compressedPreviewBox").classList.add("hidden");
-      showToast("Hero banner removed. Click Publish Changes to save.");
+      showToast("Login credentials updated!");
     });
   </script>
 </body>
