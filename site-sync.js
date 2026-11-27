@@ -30,22 +30,22 @@
     const updateDOM = () => {
       const path = window.location.pathname.replace(/\.html$/, "") || "/";
 
-      // Custom Brand Logo Image & Sizing (Header + Footer)
       const logoSize = cfg.logoSize || 40;
       document.querySelectorAll("header a[href='/'], footer a[href='/']").forEach(brandLink => {
         const badgeBox = brandLink.querySelector("div:first-child");
         const textWrap = brandLink.querySelector("div:nth-child(2)");
 
         if (cfg.brandLogo) {
+          const crispCss = `height:${logoSize}px; width:auto; max-width:none; object-fit:contain; border-radius:8px; image-rendering:-webkit-optimize-contrast;`;
           if (badgeBox && badgeBox.tagName !== "IMG") {
             const img = document.createElement("img");
             img.src = cfg.brandLogo;
             img.alt = cfg.brandTitle || "CB Digital Solutions";
-            img.style.cssText = `height:${logoSize}px; width:auto; object-fit:contain; border-radius:10px;`;
+            img.style.cssText = crispCss;
             badgeBox.replaceWith(img);
           } else if (badgeBox && badgeBox.tagName === "IMG") {
             badgeBox.src = cfg.brandLogo;
-            badgeBox.style.height = logoSize + "px";
+            badgeBox.style.cssText = crispCss;
           }
           if (textWrap) {
             textWrap.style.display = cfg.hideBrandTextWithLogo ? "none" : "block";
@@ -56,7 +56,6 @@
         }
       });
 
-      // Brand Name & Tagline
       if (cfg.brandTitle) {
         document.querySelectorAll("header a[href='/'] span.font-display.font-bold").forEach(el => el.textContent = cfg.brandTitle);
       }
@@ -64,7 +63,6 @@
         document.querySelectorAll("header a[href='/'] span.uppercase").forEach(el => el.textContent = cfg.brandTagline);
       }
 
-      // Auto-Inject Custom Created Pages into Header Nav
       if (Array.isArray(cfg.customPages) && cfg.customPages.length) {
         const navs = document.querySelectorAll("header nav, #mobileMenu");
         navs.forEach(nav => {
@@ -81,7 +79,6 @@
         });
       }
 
-      // Per-Page Headlines
       if (cfg.pageMeta && cfg.pageMeta[path]) {
         const pm = cfg.pageMeta[path];
         const h1 = document.querySelector("main h1");
@@ -90,7 +87,6 @@
         if (sub && pm.subtitle) sub.textContent = pm.subtitle;
       }
 
-      // Hero Banner Image & Opacity
       const firstSection = document.querySelector("main > section:first-child");
       if (firstSection && cfg.heroBannerBg) {
         firstSection.style.backgroundImage = `linear-gradient(rgba(4,9,20,${1 - (cfg.heroOpacity || 85) / 100}), rgba(4,9,20,0.92)), url('${cfg.heroBannerBg}')`;
@@ -98,7 +94,6 @@
         firstSection.style.backgroundPosition = "center";
       }
 
-      // Home Digital Marketing Services Dynamic Grid
       if ((path === "/" || path === "/index") && Array.isArray(cfg.homeServices) && cfg.homeServices.length) {
         const srvSection = document.querySelectorAll("main > section")[2];
         if (srvSection) {
@@ -122,7 +117,6 @@
         }
       }
 
-      // Team Members on About Page
       const teamGrid = document.getElementById("publicTeamGrid");
       if (teamGrid && Array.isArray(cfg.teamMembers) && cfg.teamMembers.length > 0) {
         teamGrid.innerHTML = cfg.teamMembers.map(m => {
@@ -145,7 +139,6 @@
         }).join("");
       }
 
-      // Global CTA, WhatsApp, Email & Footer
       if (cfg.primaryCta) {
         document.querySelectorAll("header a[href='/contact']").forEach(el => {
           if (el.classList.contains("bg-gradient-to-r")) el.textContent = cfg.primaryCta;
@@ -171,7 +164,6 @@
         if (fCopy) fCopy.textContent = cfg.footerText;
       }
 
-      // Apply Visual On-Page Text Edits & Section Order
       const mainEl = document.querySelector("main");
       if (mainEl) {
         const sections = Array.from(mainEl.children).filter(el => el.tagName === "SECTION");
@@ -217,7 +209,6 @@
     })
     .catch(() => {});
 
-  // Capture Contact Form Submissions -> Save to Firebase Enquiries Inbox
   document.addEventListener("DOMContentLoaded", () => {
     const forms = document.querySelectorAll("main form");
     forms.forEach(form => {

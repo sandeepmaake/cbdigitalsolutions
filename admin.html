@@ -64,7 +64,6 @@
 </head>
 <body class="antialiased min-h-screen selection:bg-sky-500 selection:text-white">
 
-  <!-- Ambient Glows -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
     <div class="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-blue-600/15 blur-[130px]"></div>
     <div class="absolute bottom-0 right-0 w-[440px] h-[440px] rounded-full bg-cyan-500/10 blur-[130px]"></div>
@@ -107,7 +106,6 @@
 
   <!-- ADMIN DASHBOARD -->
   <div id="adminDashboard" class="hidden relative z-10 min-h-screen flex flex-col">
-    <!-- Top Bar -->
     <header class="sticky top-0 z-40 border-b border-sky-400/15 bg-[#040914]/95 backdrop-blur-xl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -135,9 +133,7 @@
       </div>
     </header>
 
-    <!-- Main Workspace -->
     <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1 grid lg:grid-cols-12 gap-8">
-      <!-- Sidebar Navigation -->
       <aside class="lg:col-span-3 space-y-2">
         <button data-tab="enquiries" class="tab-btn active w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-200 flex items-center justify-between transition-all">
           <span>1. Client Enquiries Inbox</span>
@@ -163,10 +159,7 @@
         </button>
       </aside>
 
-      <!-- Editor Panels -->
       <div class="lg:col-span-9 space-y-6">
-
-        <!-- Toast Alert -->
         <div id="toastAlert" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-sm font-medium flex items-center justify-between">
           <span id="toastText">Changes saved and published!</span>
           <button onclick="document.getElementById('toastAlert').classList.add('hidden')" class="text-xs underline">Dismiss</button>
@@ -183,7 +176,6 @@
               ↻ Refresh Leads
             </button>
           </div>
-
           <div id="enquiriesList" class="space-y-4">
             <p class="text-xs text-slate-400 p-5 rounded-2xl border border-sky-400/15 bg-[#040914]/60">Loading enquiries from Firebase...</p>
           </div>
@@ -193,7 +185,7 @@
         <section id="tab-services" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
           <div>
             <h2 class="font-display text-xl font-bold text-white">Home Page Digital Marketing & Web Services</h2>
-            <p class="text-xs text-slate-400 mt-1">Add, edit, reorder, or remove the service cards displayed on your Home page (`index.html`).</p>
+            <p class="text-xs text-slate-400 mt-1">Add, edit, reorder, or remove the service cards displayed on your Home page.</p>
           </div>
 
           <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
@@ -233,7 +225,7 @@
         <section id="tab-pages" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-7">
           <div>
             <h2 class="font-display text-xl font-bold text-white">All Pages Editor & Custom Page Creator</h2>
-            <p class="text-xs text-slate-400 mt-1">Edit headlines for existing pages OR create brand-new pages that automatically appear in your website header menu!</p>
+            <p class="text-xs text-slate-400 mt-1">Edit headlines for existing pages OR create brand-new pages that automatically appear in your website header menu.</p>
           </div>
 
           <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
@@ -303,15 +295,14 @@
         <section id="tab-headerfooter" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
           <div>
             <h2 class="font-display text-xl font-bold text-white">Custom Brand Logo, Header & Footer Controls</h2>
-            <p class="text-xs text-slate-400 mt-1">Upload your official brand logo image, adjust logo height, and control header-to-footer details across every page.</p>
+            <p class="text-xs text-slate-400 mt-1">Upload your official brand logo in Retina HD / SVG lossless quality, adjust logo height, and control header-to-footer details.</p>
           </div>
 
-          <!-- CUSTOM LOGO IMAGE UPLOADER -->
           <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/80 border border-sky-400/25 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">Official Website Logo (Header & Footer)</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Upload PNG, JPG, or WebP logo (transparent PNG works best). Auto-compressed for instant loading.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Supports SVG (infinite zoom) and High-DPI PNG/WebP (zero blur on zoom).</p>
               </div>
               <div class="flex items-center gap-3">
                 <input type="file" id="logoUploader" accept="image/*" class="hidden" />
@@ -573,7 +564,6 @@
       setTimeout(() => toast.classList.add("hidden"), 4500);
     }
 
-    // CUSTOM LOGO UPLOADER & LIVE PREVIEW
     function updateLogoPreviewBox() {
       const container = document.getElementById("logoPreviewContainer");
       const removeBtn = document.getElementById("removeLogoBtn");
@@ -589,7 +579,7 @@
       document.getElementById("previewBrandName").parentElement.style.display = (brandLogoBgData && hideText) ? "none" : "block";
 
       if (brandLogoBgData) {
-        container.innerHTML = `<img src="${brandLogoBgData}" alt="Brand Logo" style="height:${size}px; width:auto; object-fit:contain;" class="rounded-lg" />`;
+        container.innerHTML = `<img src="${brandLogoBgData}" alt="Brand Logo" style="height:${size}px; width:auto; object-fit:contain; image-rendering:-webkit-optimize-contrast;" class="rounded-lg" />`;
         removeBtn.classList.remove("hidden");
       } else {
         container.innerHTML = `<div style="width:${size}px; height:${size}px;" class="rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-extrabold text-white text-lg">CB</div>`;
@@ -600,20 +590,35 @@
     document.getElementById("logoUploader").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
+
+      if (file.type === "image/svg+xml") {
+        const svgReader = new FileReader();
+        svgReader.onload = (ev) => {
+          brandLogoBgData = ev.target.result;
+          updateLogoPreviewBox();
+          showToast("Vector SVG Logo loaded at 100% infinite HD quality! Click 'Publish Everything Live'.");
+        };
+        svgReader.readAsDataURL(file);
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const maxH = 220;
+          const maxH = 480;
           const scale = Math.min(maxH / img.height, 1);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
           const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          brandLogoBgData = canvas.toDataURL("image/webp", 0.9);
+          const outFormat = file.type === "image/png" ? "image/png" : "image/webp";
+          brandLogoBgData = canvas.toDataURL(outFormat, 0.96);
           updateLogoPreviewBox();
-          showToast("Brand logo uploaded & optimized! Click 'Publish Everything Live' to apply across all pages.");
+          showToast("Retina HD Logo ready (Zero blur on zoom)! Click 'Publish Everything Live'.");
         };
         img.src = ev.target.result;
       };
@@ -632,7 +637,6 @@
     document.getElementById("cfgBrandTagline").addEventListener("input", updateLogoPreviewBox);
     document.getElementById("cfgHideBrandTextWithLogo").addEventListener("change", updateLogoPreviewBox);
 
-    // 1. CLIENT ENQUIRIES INBOX
     async function loadEnquiries() {
       const list = document.getElementById("enquiriesList");
       const fbUrl = document.getElementById("cfgFirebaseUrl").value.trim().replace(/\/$/, "") || DEFAULT_FIREBASE_URL;
@@ -685,7 +689,6 @@
     };
     document.getElementById("refreshEnquiriesBtn").addEventListener("click", loadEnquiries);
 
-    // 2. HOME SERVICES MANAGER
     function renderServicesList() {
       const container = document.getElementById("adminServicesList");
       container.innerHTML = siteData.homeServices.map((s, idx) => `
@@ -728,7 +731,6 @@
       showToast("Service added! Click 'Publish Everything Live' at top right.");
     });
 
-    // 3. BUILT-IN PAGES & CUSTOM PAGE CREATOR
     const pageSelector = document.getElementById("pageSelector");
     function loadSelectedPageMeta() {
       const p = pageSelector.value;
@@ -786,7 +788,6 @@
       showToast(`Custom page "${menuName}" created! Click 'Publish Everything Live'.`);
     });
 
-    // Color & Sliders
     ["colBgMain", "colBgCard", "colPrimary", "colSecondary", "colTextMain", "colTextMuted"].forEach(id => {
       document.getElementById(id).addEventListener("input", (e) => {
         document.getElementById(id.replace("col", "hex")).textContent = e.target.value.toUpperCase();
@@ -794,7 +795,6 @@
     });
     document.getElementById("cfgHeroOpacity").addEventListener("input", e => document.getElementById("heroOpacityVal").textContent = e.target.value);
 
-    // Team Photo & List
     document.getElementById("tmPhotoInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -807,7 +807,7 @@
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          pendingTeamPhoto = canvas.toDataURL("image/webp", 0.8);
+          pendingTeamPhoto = canvas.toDataURL("image/webp", 0.85);
           document.getElementById("tmPhotoStatus").textContent = "✓ Photo ready!";
         };
         img.src = ev.target.result;
@@ -844,7 +844,6 @@
       showToast("Team member added! Click 'Publish Everything Live'.");
     });
 
-    // Hero Banner Uploader
     document.getElementById("imageUploader").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -870,7 +869,6 @@
       document.getElementById("compressedPreviewBox").classList.add("hidden");
     });
 
-    // Load & Publish All Data
     async function loadAllData() {
       let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       try {
@@ -965,7 +963,7 @@
           body: JSON.stringify(payload)
         });
         if (res.ok) {
-          showToast("Logo, pages, services, colors & settings published live!");
+          showToast("HD Logo, pages, services, colors & settings published live!");
           return;
         }
       } catch (e) {}
