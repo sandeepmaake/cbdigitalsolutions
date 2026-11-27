@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showcase Gallery | CB Digital Solutions</title>
+  <meta name="description" content="Explore UI mockups, client website launches, Google Business Profile ranking milestones, and agency highlights from CB Digital Solutions." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#040914',
+              900: '#070F22',
+              850: '#0B1733',
+              800: '#0F2045',
+            },
+            electric: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #040914;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glass-card {
+      background: rgba(11, 23, 51, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 45px -15px rgba(14, 165, 233, 0.24);
+    }
+    .filter-btn.active {
+      background: linear-gradient(to right, #0EA5E9, #2563EB);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 8px 24px -6px rgba(14, 165, 233, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Ambient Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-blue-600/15 blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[480px] h-[480px] rounded-full bg-cyan-500/10 blur-[130px]"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-sky-400/10 bg-[#040914]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
+          <span class="font-display font-extrabold text-white text-lg tracking-tight">CB</span>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">CB Digital</span>
+          <span class="text-[11px] font-medium tracking-[0.2em] text-sky-400 uppercase block mt-1">Solutions</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+        <a href="/" class="text-slate-300 hover:text-sky-400 transition-colors">Home</a>
+        <a href="/about" class="text-slate-300 hover:text-sky-400 transition-colors">About</a>
+        <a href="/services" class="text-slate-300 hover:text-sky-400 transition-colors">Services</a>
+        <a href="/projects" class="text-slate-300 hover:text-sky-400 transition-colors">Projects</a>
+        <a href="/gallery" class="text-sky-400 font-semibold border-b-2 border-sky-400 pb-1">Gallery</a>
+        <a href="/contact" class="text-slate-300 hover:text-sky-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="/contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 transition-all">
+          Book Strategy Call
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl border border-sky-400/20 text-slate-200 hover:text-sky-400" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-sky-400/10 bg-[#070F22] px-6 py-5 space-y-3">
+      <a href="/" class="block py-2 text-slate-300 hover:text-sky-400 font-medium">Home</a>
+      <a href="/about" class="block py-2 text-slate-300 hover:text-sky-400 font-medium">About</a>
+      <a href="/services" class="block py-2 text-slate-300 hover:text-sky-400 font-medium">Services</a>
+      <a href="/projects" class="block py-2 text-slate-300 hover:text-sky-400 font-medium">Projects</a>
+      <a href="/gallery" class="block py-2 text-sky-400 font-semibold">Gallery</a>
+      <a href="/contact" class="block py-2 text-slate-300 hover:text-sky-400 font-medium">Contact</a>
+      <a href="/contact" class="block text-center mt-3 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-semibold">
+        Book Strategy Call
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero Banner -->
+    <section class="grid-bg border-b border-sky-400/10 py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold tracking-wide uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            Visual Showcase & Milestones
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Crafted Interfaces, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500">Live Launches</span> & Growth Wins
+          </h1>
+          <p class="mt-6 text-lg text-slate-300 leading-relaxed">
+            A visual gallery of custom UI/UX builds, hidden admin dashboards, Google Maps Top-3 ranking snapshots, and brand campaigns delivered for our clients.
+          </p>
+        </div>
+
+        <!-- Gallery Filter Tabs -->
+        <div class="mt-10 flex flex-wrap gap-3">
+          <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl border border-sky-400/25 text-xs sm:text-sm font-semibold text-slate-200 transition-all">
+            All Media (08)
+          </button>
+          <button data-filter="ui" class="filter-btn px-5 py-2.5 rounded-xl border border-sky-400/25 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Web UI & Dashboards
+          </button>
+          <button data-filter="results" class="filter-btn px-5 py-2.5 rounded-xl border border-sky-400/25 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            SEO & Ad Results
+          </button>
+          <button data-filter="brand" class="filter-btn px-5 py-2.5 rounded-xl border border-sky-400/25 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Brand & Creatives
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galleryGrid">
+
+          <!-- Item 1 -->
+          <div data-category="ui" data-title="Hospitality Booking UI — Kotla V3 Grand" data-desc="Responsive luxury hotel interface with live date-based availability, direct WhatsApp inquiry buttons, and embedded Google Maps." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-blue-900 via-sky-900 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.28),transparent_60%)]"></div>
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-[10px] font-bold uppercase tracking-wider text-sky-300">Web UI</span>
+              <div class="relative z-10">
+                <div class="w-10 h-1 rounded-full bg-sky-400 mb-2"></div>
+                <p class="font-display font-bold text-white text-lg leading-snug">Luxury Hotel Booking Interface</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">Kotla V3 Grand UI</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Hospitality Web Design</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div data-category="ui" data-title="Stealth /admin Control Panel" data-desc="Visitor-invisible CMS panel allowing real-time hero opacity adjustments, logo scaling, image compression, and instant Firebase sync." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-slate-900 via-indigo-950 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(14,165,233,0.25),transparent_60%)]"></div>
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-cyan-500/20 border border-cyan-400/30 text-[10px] font-bold uppercase tracking-wider text-cyan-300">CMS Engine</span>
+              <div class="relative z-10">
+                <div class="w-10 h-1 rounded-full bg-cyan-400 mb-2"></div>
+                <p class="font-display font-bold text-white text-lg leading-snug">Hidden /admin Live Editor</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">Stealth CMS Dashboard</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Real-Time Cloud Sync</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div data-category="results" data-title="Google Maps Top-3 Local Pack Ranking" data-desc="Achieved Top-3 visibility for high-intent local hospitality and service keywords across Kovvur and Rajahmundry." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-cyan-950 via-sky-900 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.25),transparent_60%)]"></div>
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-300">Local SEO</span>
+              <div class="relative z-10">
+                <p class="font-display font-extrabold text-3xl text-cyan-300">+310%</p>
+                <p class="font-display font-bold text-white text-base mt-1">Google Maps Call & Direction Clicks</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">GBP Local Pack Win</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Local Search Milestone</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div data-category="brand" data-title="SS Wedding Studio Visual Showcase" data-desc="Cinematic dark-mode portfolio layout featuring Instagram Reels showcases, YouTube 4K embeds, and instant client inquiry triggers." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-blue-950 via-blue-900 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.22),transparent_65%)]"></div>
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-[10px] font-bold uppercase tracking-wider text-sky-300">Creative Web</span>
+              <div class="relative z-10">
+                <div class="w-10 h-1 rounded-full bg-sky-400 mb-2"></div>
+                <p class="font-display font-bold text-white text-lg leading-snug">Cinematic Wedding Studio Gallery</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">SS Wedding Portfolio</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Media & Reels Showcase</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div data-category="ui" data-title="Multi-Tenant Hotel SaaS Analytics" data-desc="Executive occupancy dashboard, room rate calendar, PhonePe payment reconciliation, and automated GST billing overview." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-indigo-950 via-sky-950 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-blue-500/20 border border-blue-400/30 text-[10px] font-bold uppercase tracking-wider text-blue-300">SaaS UI</span>
+              <div class="relative z-10">
+                <div class="w-10 h-1 rounded-full bg-blue-400 mb-2"></div>
+                <p class="font-display font-bold text-white text-lg leading-snug">Hotel SaaS Command Center</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">SaaS Revenue Dashboard</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Hospitality Cloud App</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div data-category="results" data-title="Meta Click-to-WhatsApp Lead Funnel" data-desc="High-intent regional ad campaigns driving qualified customer conversations directly to business WhatsApp numbers at 4.2x ROAS." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-sky-950 via-blue-950 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-300">Paid Ads</span>
+              <div class="relative z-10">
+                <p class="font-display font-extrabold text-3xl text-sky-400">4.2x ROAS</p>
+                <p class="font-display font-bold text-white text-base mt-1">Click-to-WhatsApp Conversion System</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">Meta Ads Lead Surge</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Performance Marketing</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div data-category="brand" data-title="CB Digital Agency Design System" data-desc="Deep navy and electric blue executive brand architecture engineered for clarity, authority, and high conversion rates." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-navy-800 via-sky-900 to-blue-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-cyan-500/20 border border-cyan-400/30 text-[10px] font-bold uppercase tracking-wider text-cyan-300">Brand Identity</span>
+              <div class="relative z-10">
+                <div class="w-10 h-1 rounded-full bg-cyan-400 mb-2"></div>
+                <p class="font-display font-bold text-white text-lg leading-snug">Deep Navy & Electric Blue Identity</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">Executive Brand Kit</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Visual Design System</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div data-category="results" data-title="99/100 Mobile Core Web Vitals" data-desc="Zero-flash page rendering, compressed WebP imagery, and global edge deployment delivering sub-second mobile load speeds." class="gallery-item glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="aspect-[4/3] bg-gradient-to-br from-blue-900 via-indigo-950 to-navy-950 p-5 flex flex-col justify-between relative overflow-hidden">
+              <span class="relative z-10 self-start px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-[10px] font-bold uppercase tracking-wider text-sky-300">Speed Score</span>
+              <div class="relative z-10">
+                <p class="font-display font-extrabold text-3xl text-cyan-300">99 / 100</p>
+                <p class="font-display font-bold text-white text-base mt-1">Mobile PageSpeed & Core Web Vitals</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-white group-hover:text-sky-400 transition-colors">Edge Speed Benchmark</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Technical Optimization</p>
+              </div>
+              <span class="text-xs text-sky-400 font-semibold">Expand ↗</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="pb-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-r from-blue-900/60 via-sky-900/50 to-navy-800 border border-sky-400/25 p-8 sm:p-12 text-center">
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Ready to Launch a High-Impact Website?</h2>
+          <p class="mt-3 text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
+            Let’s craft a custom digital experience that elevates your brand and converts visitors into daily inquiries.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="/contact" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition-all">
+              Book Strategy Call
+            </a>
+            <a href="/projects" class="px-7 py-3.5 rounded-xl border border-sky-400/30 hover:border-sky-400 text-sky-300 font-semibold text-sm transition-all">
+              View Case Studies
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-7 relative border border-sky-400/40">
+      <button id="closeModalBtn" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-navy-900 border border-sky-400/25 text-slate-300 hover:text-white flex items-center justify-center" aria-label="Close Preview">
+        ✕
+      </button>
+      <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold mb-4">CB Digital Showcase</span>
+      <h3 id="modalTitle" class="font-display text-2xl font-bold text-white"></h3>
+      <p id="modalDesc" class="mt-3 text-sm text-slate-300 leading-relaxed"></p>
+      <div class="mt-6 pt-5 border-t border-sky-400/15 flex justify-end gap-3">
+        <a href="/contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-semibold">
+          Build Something Similar →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-sky-400/10 bg-[#030711] py-14 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-sky-400/10">
+        <div class="md:col-span-2">
+          <a href="/" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-extrabold text-white">CB</div>
+            <span class="font-display font-bold text-lg text-white">CB Digital Solutions</span>
+          </a>
+          <p class="mt-4 text-sm text-slate-400 max-w-md leading-relaxed">
+            Full-stack web development, Google Business Profile optimization, local SEO, and ROI-driven digital marketing engineered to grow your revenue.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="/" class="hover:text-sky-400 transition-colors">Home</a></li>
+            <li><a href="/about" class="hover:text-sky-400 transition-colors">About Us</a></li>
+            <li><a href="/services" class="hover:text-sky-400 transition-colors">Services</a></li>
+            <li><a href="/projects" class="hover:text-sky-400 transition-colors">Projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold text-white text-sm uppercase tracking-wider mb-4">Connect</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="/gallery" class="hover:text-sky-400 transition-colors">Gallery</a></li>
+            <li><a href="/contact" class="hover:text-sky-400 transition-colors">Contact Us</a></li>
+            <li><a href="https://wa.me/919000000000" target="_blank" rel="noopener" class="hover:text-sky-400 transition-colors">WhatsApp Inquiry</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 CB Digital Solutions. All rights reserved.</p>
+        <p>Designed & Powered by <a href="https://www.cbdigitalsolutions.in" class="text-sky-400 hover:underline">CB Digital Solutions</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919000000000?text=Hi%20CB%20Digital%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-xl shadow-emerald-500/30 transition-transform hover:scale-105">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+
+    // Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(button => {
+      button.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.getAttribute('data-filter');
+        galleryItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox Preview
+    const modal = document.getElementById('lightboxModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        modalTitle.textContent = item.getAttribute('data-title');
+        modalDesc.textContent = item.getAttribute('data-desc');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
