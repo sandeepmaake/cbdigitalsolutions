@@ -30,18 +30,38 @@
     const updateDOM = () => {
       const path = window.location.pathname.replace(/\.html$/, "") || "/";
 
-      // Brand & Logo
+      // Custom Brand Logo Image & Sizing (Header + Footer)
+      const logoSize = cfg.logoSize || 40;
+      document.querySelectorAll("header a[href='/'], footer a[href='/']").forEach(brandLink => {
+        const badgeBox = brandLink.querySelector("div:first-child");
+        const textWrap = brandLink.querySelector("div:nth-child(2)");
+
+        if (cfg.brandLogo) {
+          if (badgeBox && badgeBox.tagName !== "IMG") {
+            const img = document.createElement("img");
+            img.src = cfg.brandLogo;
+            img.alt = cfg.brandTitle || "CB Digital Solutions";
+            img.style.cssText = `height:${logoSize}px; width:auto; object-fit:contain; border-radius:10px;`;
+            badgeBox.replaceWith(img);
+          } else if (badgeBox && badgeBox.tagName === "IMG") {
+            badgeBox.src = cfg.brandLogo;
+            badgeBox.style.height = logoSize + "px";
+          }
+          if (textWrap) {
+            textWrap.style.display = cfg.hideBrandTextWithLogo ? "none" : "block";
+          }
+        } else if (badgeBox && badgeBox.tagName === "DIV") {
+          badgeBox.style.width = logoSize + "px";
+          badgeBox.style.height = logoSize + "px";
+        }
+      });
+
+      // Brand Name & Tagline
       if (cfg.brandTitle) {
         document.querySelectorAll("header a[href='/'] span.font-display.font-bold").forEach(el => el.textContent = cfg.brandTitle);
       }
       if (cfg.brandTagline) {
         document.querySelectorAll("header a[href='/'] span.uppercase").forEach(el => el.textContent = cfg.brandTagline);
-      }
-      if (cfg.logoSize) {
-        document.querySelectorAll("header a[href='/'] > div:first-child").forEach(el => {
-          el.style.width = cfg.logoSize + "px";
-          el.style.height = cfg.logoSize + "px";
-        });
       }
 
       // Auto-Inject Custom Created Pages into Header Nav
@@ -182,7 +202,6 @@
     }
   }
 
-  // Immediate cache apply + Firebase fetch
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
     if (cached) applyConfig(cached);
@@ -198,7 +217,7 @@
     })
     .catch(() => {});
 
-  // Capture Contact Form Submissions -> Save to Firebase Enquiries Inbox!
+  // Capture Contact Form Submissions -> Save to Firebase Enquiries Inbox
   document.addEventListener("DOMContentLoaded", () => {
     const forms = document.querySelectorAll("main form");
     forms.forEach(form => {
@@ -224,14 +243,12 @@
       });
     });
 
-    // Visual On-Page Editor Mode (Activated via ?visualEdit=1 or Admin Studio)
     const params = new URLSearchParams(window.location.search);
     if (params.get("visualEdit") === "1" || localStorage.getItem("cb_visual_editor_mode") === "true") {
       localStorage.setItem("cb_visual_editor_mode", "true");
       activateVisualEditor();
     }
 
-    // Secret Admin Triggers (5-Tap Logo or Ctrl+Shift+A)
     let tapCount = 0;
     let tapTimer = null;
     document.querySelectorAll("header a[href='/']").forEach(logo => {
@@ -269,7 +286,6 @@
     `;
     document.body.appendChild(bar);
 
-    // Make texts click-to-edit
     const editables = document.querySelectorAll("h1, h2, h3, p, a, button");
     editables.forEach(el => {
       if (el.closest("#cbVisualToolbar")) return;
@@ -278,7 +294,6 @@
       el.addEventListener("click", e => e.preventDefault());
     });
 
-    // Add Move Up / Down controls to every section
     const mainEl = document.querySelector("main");
     if (mainEl) {
       Array.from(mainEl.children).filter(el => el.tagName === "SECTION").forEach((sec, idx) => {

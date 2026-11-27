@@ -150,7 +150,7 @@
           3. Pages & New Page Builder
         </button>
         <button data-tab="headerfooter" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
-          4. Header, Nav & Footer Editor
+          4. Logo, Header & Footer
         </button>
         <button data-tab="colors" class="tab-btn w-full text-left px-4 py-3 rounded-xl border border-sky-400/15 text-sm font-semibold text-slate-300 hover:text-white transition-all">
           5. Colors, Theme & Media
@@ -196,7 +196,6 @@
             <p class="text-xs text-slate-400 mt-1">Add, edit, reorder, or remove the service cards displayed on your Home page (`index.html`).</p>
           </div>
 
-          <!-- Add Service Card Form -->
           <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
             <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">Add New Service Card to Home Page</h3>
             <div class="grid sm:grid-cols-3 gap-4">
@@ -224,7 +223,6 @@
             </div>
           </div>
 
-          <!-- Active Home Services List -->
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Current Home Page Services (Use ↑ / ↓ to Reorder)</h3>
             <div id="adminServicesList" class="space-y-3"></div>
@@ -238,7 +236,6 @@
             <p class="text-xs text-slate-400 mt-1">Edit headlines for existing pages OR create brand-new pages that automatically appear in your website header menu!</p>
           </div>
 
-          <!-- Built-in Pages Hero Editor -->
           <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-sky-400/20 space-y-4">
             <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">Edit Built-in Page Headlines</h3>
             <div class="grid sm:grid-cols-2 gap-4">
@@ -271,7 +268,6 @@
             </button>
           </div>
 
-          <!-- Create Brand New Custom Page -->
           <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/75 border border-emerald-400/25 space-y-4">
             <h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider">+ Create New Website Page (Auto-Added to Header Menu)</h3>
             <div class="grid sm:grid-cols-2 gap-4">
@@ -289,7 +285,7 @@
               <input type="text" id="newPgTitle" placeholder="e.g., Affordable Digital Marketing & Web Packages" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Page Content / Sections (Supports multiple paragraphs) *</label>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Page Content / Sections *</label>
               <textarea id="newPgBody" rows="4" placeholder="Write your full page content, offers, bullet points, or details here..." class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
             </div>
             <button type="button" id="createCustomPageBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-semibold shadow-lg transition-all">
@@ -297,21 +293,61 @@
             </button>
           </div>
 
-          <!-- Active Custom Pages List -->
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Custom Created Pages</h3>
             <div id="customPagesList" class="space-y-3"></div>
           </div>
         </section>
 
-        <!-- TAB 4: HEADER, NAV & FOOTER EDITOR -->
+        <!-- TAB 4: CUSTOM LOGO, HEADER, NAV & FOOTER EDITOR -->
         <section id="tab-headerfooter" class="tab-panel hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
           <div>
-            <h2 class="font-display text-xl font-bold text-white">Global Header-to-Footer Controls</h2>
-            <p class="text-xs text-slate-400 mt-1">Control brand name, logo size, CTA buttons, WhatsApp number, email & footer text across every single page.</p>
+            <h2 class="font-display text-xl font-bold text-white">Custom Brand Logo, Header & Footer Controls</h2>
+            <p class="text-xs text-slate-400 mt-1">Upload your official brand logo image, adjust logo height, and control header-to-footer details across every page.</p>
           </div>
 
-          <div class="grid sm:grid-cols-3 gap-4">
+          <!-- CUSTOM LOGO IMAGE UPLOADER -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-[#040914]/80 border border-sky-400/25 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">Official Website Logo (Header & Footer)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Upload PNG, JPG, or WebP logo (transparent PNG works best). Auto-compressed for instant loading.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="file" id="logoUploader" accept="image/*" class="hidden" />
+                <label for="logoUploader" class="cursor-pointer px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/25 transition-all">
+                  Upload Brand Logo
+                </label>
+                <button type="button" id="removeLogoBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-300 text-xs font-semibold hover:bg-rose-500/25">
+                  Remove Logo
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 pt-2">
+              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <div id="logoPreviewContainer" class="flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-extrabold text-white text-lg">CB</div>
+                </div>
+                <div>
+                  <span id="previewBrandName" class="font-display font-bold text-base text-white block leading-none">CB Digital</span>
+                  <span id="previewBrandTag" class="text-[10px] font-medium tracking-[0.2em] text-sky-400 uppercase block mt-1">Solutions</span>
+                </div>
+              </div>
+
+              <div class="flex-1 min-w-[200px]">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Logo Height (<span id="logoSizeVal">42</span>px)</label>
+                <input type="range" id="cfgLogoSize" min="28" max="90" value="42" class="w-full accent-sky-400" />
+              </div>
+
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input type="checkbox" id="cfgHideBrandTextWithLogo" class="accent-sky-400 w-4 h-4 rounded" />
+                <span>Hide text beside logo (Use if logo already includes company name)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Brand Name</label>
               <input type="text" id="cfgBrandTitle" value="CB Digital" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
@@ -319,10 +355,6 @@
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Brand Sub-Tagline</label>
               <input type="text" id="cfgBrandTagline" value="Solutions" class="admin-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Logo Size (<span id="logoSizeVal">40</span>px)</label>
-              <input type="range" id="cfgLogoSize" min="28" max="72" value="40" class="w-full accent-sky-400 mt-2.5" />
             </div>
           </div>
 
@@ -488,6 +520,7 @@
 
     let pendingTeamPhoto = "";
     let heroBannerBgData = "";
+    let brandLogoBgData = "";
 
     const loginGate = document.getElementById("loginGate");
     const adminDashboard = document.getElementById("adminDashboard");
@@ -519,13 +552,11 @@
       location.reload();
     });
 
-    // Launch Visual On-Page Editor
     document.getElementById("launchVisualEditorBtn").addEventListener("click", () => {
       localStorage.setItem("cb_visual_editor_mode", "true");
       window.open("/?visualEdit=1", "_blank");
     });
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -541,6 +572,65 @@
       toast.classList.remove("hidden");
       setTimeout(() => toast.classList.add("hidden"), 4500);
     }
+
+    // CUSTOM LOGO UPLOADER & LIVE PREVIEW
+    function updateLogoPreviewBox() {
+      const container = document.getElementById("logoPreviewContainer");
+      const removeBtn = document.getElementById("removeLogoBtn");
+      const size = document.getElementById("cfgLogoSize").value;
+      document.getElementById("logoSizeVal").textContent = size;
+
+      const bName = document.getElementById("cfgBrandTitle").value.trim() || "CB Digital";
+      const bTag = document.getElementById("cfgBrandTagline").value.trim() || "Solutions";
+      const hideText = document.getElementById("cfgHideBrandTextWithLogo").checked;
+
+      document.getElementById("previewBrandName").textContent = bName;
+      document.getElementById("previewBrandTag").textContent = bTag;
+      document.getElementById("previewBrandName").parentElement.style.display = (brandLogoBgData && hideText) ? "none" : "block";
+
+      if (brandLogoBgData) {
+        container.innerHTML = `<img src="${brandLogoBgData}" alt="Brand Logo" style="height:${size}px; width:auto; object-fit:contain;" class="rounded-lg" />`;
+        removeBtn.classList.remove("hidden");
+      } else {
+        container.innerHTML = `<div style="width:${size}px; height:${size}px;" class="rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-extrabold text-white text-lg">CB</div>`;
+        removeBtn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("logoUploader").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxH = 220;
+          const scale = Math.min(maxH / img.height, 1);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          brandLogoBgData = canvas.toDataURL("image/webp", 0.9);
+          updateLogoPreviewBox();
+          showToast("Brand logo uploaded & optimized! Click 'Publish Everything Live' to apply across all pages.");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("removeLogoBtn").addEventListener("click", () => {
+      brandLogoBgData = "";
+      document.getElementById("logoUploader").value = "";
+      updateLogoPreviewBox();
+      showToast("Custom logo removed. Click 'Publish Everything Live' to save.");
+    });
+
+    document.getElementById("cfgLogoSize").addEventListener("input", updateLogoPreviewBox);
+    document.getElementById("cfgBrandTitle").addEventListener("input", updateLogoPreviewBox);
+    document.getElementById("cfgBrandTagline").addEventListener("input", updateLogoPreviewBox);
+    document.getElementById("cfgHideBrandTextWithLogo").addEventListener("change", updateLogoPreviewBox);
 
     // 1. CLIENT ENQUIRIES INBOX
     async function loadEnquiries() {
@@ -622,11 +712,7 @@
       siteData.homeServices[target] = temp;
       renderServicesList();
     };
-
-    window.removeService = function(idx) {
-      siteData.homeServices.splice(idx, 1);
-      renderServicesList();
-    };
+    window.removeService = function(idx) { siteData.homeServices.splice(idx, 1); renderServicesList(); };
 
     document.getElementById("addServiceBtn").addEventListener("click", () => {
       const badge = document.getElementById("srvBadge").value.trim() || "Digital Growth";
@@ -683,11 +769,7 @@
         </div>
       `).join("");
     }
-
-    window.removeCustomPage = function(idx) {
-      siteData.customPages.splice(idx, 1);
-      renderCustomPagesList();
-    };
+    window.removeCustomPage = function(idx) { siteData.customPages.splice(idx, 1); renderCustomPagesList(); };
 
     document.getElementById("createCustomPageBtn").addEventListener("click", () => {
       const menuName = document.getElementById("newPgMenuName").value.trim();
@@ -710,7 +792,6 @@
         document.getElementById(id.replace("col", "hex")).textContent = e.target.value.toUpperCase();
       });
     });
-    document.getElementById("cfgLogoSize").addEventListener("input", e => document.getElementById("logoSizeVal").textContent = e.target.value);
     document.getElementById("cfgHeroOpacity").addEventListener("input", e => document.getElementById("heroOpacityVal").textContent = e.target.value);
 
     // Team Photo & List
@@ -810,9 +891,13 @@
       if (saved.textMain) { document.getElementById("colTextMain").value = saved.textMain; document.getElementById("hexTextMain").textContent = saved.textMain; }
       if (saved.textMuted) { document.getElementById("colTextMuted").value = saved.textMuted; document.getElementById("hexTextMuted").textContent = saved.textMuted; }
 
+      if (saved.brandLogo) brandLogoBgData = saved.brandLogo;
+      if (saved.hideBrandTextWithLogo) document.getElementById("cfgHideBrandTextWithLogo").checked = true;
       if (saved.brandTitle) document.getElementById("cfgBrandTitle").value = saved.brandTitle;
       if (saved.brandTagline) document.getElementById("cfgBrandTagline").value = saved.brandTagline;
-      if (saved.logoSize) { document.getElementById("cfgLogoSize").value = saved.logoSize; document.getElementById("logoSizeVal").textContent = saved.logoSize; }
+      if (saved.logoSize) document.getElementById("cfgLogoSize").value = saved.logoSize;
+      updateLogoPreviewBox();
+
       if (saved.heroOpacity) { document.getElementById("cfgHeroOpacity").value = saved.heroOpacity; document.getElementById("heroOpacityVal").textContent = saved.heroOpacity; }
       if (saved.primaryCta) document.getElementById("cfgPrimaryCta").value = saved.primaryCta;
       if (saved.whatsapp) document.getElementById("cfgWhatsapp").value = saved.whatsapp;
@@ -849,6 +934,8 @@
         secondary: document.getElementById("colSecondary").value,
         textMain: document.getElementById("colTextMain").value,
         textMuted: document.getElementById("colTextMuted").value,
+        brandLogo: brandLogoBgData,
+        hideBrandTextWithLogo: document.getElementById("cfgHideBrandTextWithLogo").checked,
         brandTitle: document.getElementById("cfgBrandTitle").value.trim(),
         brandTagline: document.getElementById("cfgBrandTagline").value.trim(),
         logoSize: document.getElementById("cfgLogoSize").value,
@@ -878,7 +965,7 @@
           body: JSON.stringify(payload)
         });
         if (res.ok) {
-          showToast("All pages, services, custom pages, colors & settings published live!");
+          showToast("Logo, pages, services, colors & settings published live!");
           return;
         }
       } catch (e) {}
