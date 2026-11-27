@@ -2,11 +2,9 @@
   const FIREBASE_DB_URL = "https://cb-digital-solutions-517b6-default-rtdb.asia-southeast1.firebasedatabase.app";
   const CACHE_KEY = "cb_digital_site_config_v2";
 
-  // 1. Apply theme & content immediately (0ms zero-flash render)
   function applyConfig(cfg) {
     if (!cfg || typeof cfg !== "object") return;
 
-    // Colors & Backgrounds
     if (cfg.bgMain) {
       document.documentElement.style.backgroundColor = cfg.bgMain;
       if (document.body) document.body.style.backgroundColor = cfg.bgMain;
@@ -15,7 +13,6 @@
       document.body.style.color = cfg.textMain;
     }
 
-    // Dynamic Style Overrides for Cards, Accents & Text
     let styleTag = document.getElementById("cb-live-theme-styles");
     if (!styleTag) {
       styleTag = document.createElement("style");
@@ -32,9 +29,7 @@
       ${cfg.secondary ? `.text-sky-400, .text-cyan-300 { color: ${cfg.secondary} !important; }` : ""}
     `;
 
-    // DOM Content Updates (Runs once DOM is ready)
     const updateDOM = () => {
-      // Brand Name & Tagline
       if (cfg.brandTitle) {
         document.querySelectorAll("header a[href='/'] span.font-display.font-bold").forEach(el => {
           el.textContent = cfg.brandTitle;
@@ -45,8 +40,6 @@
           el.textContent = cfg.brandTagline;
         });
       }
-
-      // Logo Size
       if (cfg.logoSize) {
         document.querySelectorAll("header a[href='/'] > div:first-child").forEach(el => {
           el.style.width = cfg.logoSize + "px";
@@ -54,17 +47,13 @@
         });
       }
 
-      // Hero Banner Custom Image & Opacity
       const firstSection = document.querySelector("main > section:first-child");
-      if (firstSection) {
-        if (cfg.heroBannerBg) {
-          firstSection.style.backgroundImage = `linear-gradient(rgba(4,9,20,${1 - (cfg.heroOpacity || 85) / 100}), rgba(4,9,20,0.92)), url('${cfg.heroBannerBg}')`;
-          firstSection.style.backgroundSize = "cover";
-          firstSection.style.backgroundPosition = "center";
-        }
+      if (firstSection && cfg.heroBannerBg) {
+        firstSection.style.backgroundImage = `linear-gradient(rgba(4,9,20,${1 - (cfg.heroOpacity || 85) / 100}), rgba(4,9,20,0.92)), url('${cfg.heroBannerBg}')`;
+        firstSection.style.backgroundSize = "cover";
+        firstSection.style.backgroundPosition = "center";
       }
 
-      // Home Hero Title & Subtitle (Only on Home Page /)
       const path = window.location.pathname;
       if (path === "/" || path === "/index.html") {
         const h1 = document.querySelector("main h1");
@@ -74,14 +63,41 @@
         if (sub && cfg.heroSubtitle) sub.textContent = cfg.heroSubtitle;
       }
 
-      // Primary CTA Text
+      // Dynamic Team Members Rendering on about.html
+      const teamGrid = document.getElementById("publicTeamGrid");
+      if (teamGrid && Array.isArray(cfg.teamMembers) && cfg.teamMembers.length > 0) {
+        teamGrid.innerHTML = cfg.teamMembers.map(m => {
+          const initials = (m.name || "CB").split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+          const avatarHtml = m.photo
+            ? `<img src="${m.photo}" alt="${m.name}" class="w-16 h-16 rounded-2xl object-cover border border-sky-400/30 shadow-lg shrink-0" />`
+            : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-display font-extrabold text-white text-xl shadow-lg shadow-sky-500/25 shrink-0">${initials}</div>`;
+          return `
+            <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" ${cfg.bgCard ? `style="background-color: ${cfg.bgCard};"` : ""}>
+              <div>
+                <div class="flex items-center gap-4 mb-5">
+                  ${avatarHtml}
+                  <div>
+                    <h3 class="font-display text-xl font-bold text-white" ${cfg.textMain ? `style="color: ${cfg.textMain};"` : ""}>${m.name}</h3>
+                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold" ${cfg.secondary ? `style="color: ${cfg.secondary};"` : ""}>
+                      ${m.role}
+                    </span>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed" ${cfg.textMuted ? `style="color: ${cfg.textMuted};"` : ""}>
+                  ${m.bio}
+                </p>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
       if (cfg.primaryCta) {
         document.querySelectorAll("header a[href='/contact']").forEach(el => {
           if (el.classList.contains("bg-gradient-to-r")) el.textContent = cfg.primaryCta;
         });
       }
 
-      // WhatsApp Links & Number
       if (cfg.whatsapp) {
         const cleanWa = cfg.whatsapp.replace(/[^0-9]/g, "");
         const msg = encodeURIComponent(cfg.waMessage || "Hi CB Digital Solutions, I would like to discuss a project.");
@@ -90,7 +106,6 @@
         });
       }
 
-      // Email Links
       if (cfg.email) {
         document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
           el.href = `mailto:${cfg.email}`;
@@ -98,7 +113,6 @@
         });
       }
 
-      // Footer Description & Copyright
       if (cfg.footerDesc) {
         const fDesc = document.querySelector("footer p.max-w-md");
         if (fDesc) fDesc.textContent = cfg.footerDesc;
@@ -116,13 +130,11 @@
     }
   }
 
-  // Run immediately from localStorage cache to prevent any flash
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
     if (cached) applyConfig(cached);
   } catch (e) {}
 
-  // Fetch latest live config from Firebase Realtime Database
   fetch(`${FIREBASE_DB_URL}/siteConfig.json?t=${Date.now()}`)
     .then(res => (res.ok ? res.json() : null))
     .then(liveCfg => {
@@ -133,7 +145,6 @@
     })
     .catch(() => {});
 
-  // Secret Admin Triggers (5-Tap Logo or Ctrl+Shift+A)
   document.addEventListener("DOMContentLoaded", () => {
     let tapCount = 0;
     let tapTimer = null;
